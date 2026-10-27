@@ -1,0 +1,549 @@
+<title>Entrepreneurship in India</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: content-sized hero, learning map, five story blocks, a self check, The Blind Spot, footer. Brand: Learn with Dinesh Sir. */
+:root{
+  --bg:#FFFBF0; --surface:#FFFFFF; --surface-2:#FBF1D8; --ink:#2A1614; --muted:#6E5A55;
+  --maroon:#6A1B1A; --mustard:#E8B53D; --mustard-ink:#7A5A0E; --line:#EADFC6;
+  --good:#2E7D4F; --bad:#B23B2E; --good-bg:#E5F3EA; --bad-bg:#FBE7E3;
+  --display:Georgia,"Times New Roman",serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Space Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A1110; --surface:#251816; --surface-2:#30201C; --ink:#F6ECDD; --muted:#C2ADA5;
+  --maroon:#E8B53D; --mustard:#E8B53D; --mustard-ink:#F1CF7B; --line:#3E2B27;
+  --good:#7FCB9A; --bad:#F09184; --good-bg:#1F3328; --bad-bg:#3A201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A1110; --surface:#251816; --surface-2:#30201C; --ink:#F6ECDD; --muted:#C2ADA5;
+  --maroon:#E8B53D; --mustard:#E8B53D; --mustard-ink:#F1CF7B; --line:#3E2B27;
+  --good:#7FCB9A; --bad:#F09184; --good-bg:#1F3328; --bad-bg:#3A201C; color-scheme:dark}
+
+html,body{overflow-x:hidden;overflow-wrap:break-word}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+svg,iframe,video{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--maroon)}
+h3{font-size:1.2rem}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mustard-ink)}
+.lede{color:var(--muted);max-width:65ch}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--maroon);color:#FFFBF0}
+:root[data-theme="dark"] .hud{background:#3A1514}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hud{background:#3A1514}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--maroon)}
+.hud .wrap{display:flex;align-items:center;gap:14px;padding-block:8px;flex-wrap:wrap}
+.logo{width:32px;height:32px;border-radius:50%;background:#E8B53D;color:#6A1B1A;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.1rem;flex:none}
+.hud-title{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;flex:1;min-width:140px}
+.xp{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem}
+.xpbar{width:120px;height:8px;border-radius:4px;background:rgba(255,251,240,.2);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:#E8B53D;transition:width .5s ease}
+.rank{background:#E8B53D;color:#6A1B1A;padding:2px 8px;border-radius:3px;font-weight:700}
+
+/* Hero */
+.hero{padding-block:clamp(36px,6vw,72px) clamp(24px,4vw,40px)}
+.hero h1{font-size:clamp(2.2rem,6.4vw,4.2rem);color:var(--maroon);max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--mustard-ink)}
+.hero .lede{margin-top:16px;font-size:1.1rem}
+.hook{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hook div{border-top:3px solid var(--mustard);padding-top:10px}
+.hook b{font-family:var(--display);font-size:1.7rem;color:var(--maroon);display:block;font-variant-numeric:tabular-nums}
+.hook span{font-size:.88rem;color:var(--muted)}
+@media(max-width:620px){.hook{grid-template-columns:1fr}}
+
+/* Map */
+.map{margin-block:8px 24px;overflow:hidden}
+.map svg{width:100%;height:auto;display:block}
+.map a text{fill:var(--ink);font-family:var(--mono);font-size:13px}
+.map a:hover circle{fill:var(--mustard)}
+
+section.block{padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.bhead{display:grid;gap:8px;margin-bottom:22px}
+.ask{margin-top:18px;background:var(--surface-2);border-left:4px solid var(--maroon);padding:12px 16px;border-radius:0 6px 6px 0}
+.ask b{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);display:block;margin-bottom:2px}
+
+.anchor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:18px}
+.anchor .eyebrow{display:block;margin-bottom:6px}
+.anchor p{font-family:var(--display);font-size:1.15rem}
+
+/* Sorter */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);transition:transform .15s,background .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip.sel{background:var(--mustard);color:#2A1614;border-color:var(--mustard)}
+.chip.done{opacity:.45;pointer-events:none}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.bin{background:var(--surface);border:2px dashed var(--line);border-radius:8px;padding:12px;min-height:110px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.bin:hover{border-color:var(--mustard)}
+.bin h4{margin:0;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon)}
+.placed{font-size:.86rem;padding:6px 8px;border-radius:4px}
+.placed.ok{background:var(--good-bg);color:var(--good)}
+.placed.no{background:var(--bad-bg);color:var(--bad)}
+.feedback{margin-top:12px;min-height:1.6em;font-size:.95rem;color:var(--muted)}
+@media(max-width:620px){.bins{grid-template-columns:1fr}}
+
+/* Timeline */
+.eras{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.era{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;text-align:left;color:var(--ink);min-width:118px}
+.era small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mustard-ink)}
+.era.on{background:var(--maroon);color:#FFFBF0;border-color:var(--maroon)}
+:root[data-theme="dark"] .era.on{color:#1A1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .era.on{color:#1A1110}}
+.era.on small{color:inherit;opacity:.8}
+.panel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;grid-template-columns:110px 1fr;gap:18px;animation:rise .35s ease}
+.panel .yr{font-family:var(--display);font-size:2.3rem;color:var(--maroon);line-height:1}
+.panel .story{display:grid;gap:10px;min-width:0}
+.fix{font-size:.9rem;background:var(--surface-2);padding:10px 12px;border-radius:6px}
+.fix b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--maroon)}
+@keyframes rise{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+@media(max-width:620px){.panel{grid-template-columns:1fr}}
+
+/* Licence toggle */
+.toggle{display:inline-flex;border:2px solid var(--maroon);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.toggle button{background:transparent;border:0;padding:8px 18px;color:var(--maroon);font-family:var(--mono);font-weight:700}
+.toggle button.on{background:var(--maroon);color:#FFFBF0}
+:root[data-theme="dark"] .toggle button.on{color:#1A1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toggle button.on{color:#1A1110}}
+.journey{display:grid;gap:8px;counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;animation:rise .3s ease both}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-weight:700;color:var(--mustard-ink);min-width:1.4em}
+.verdict{margin-top:12px;font-family:var(--display);font-size:1.15rem;color:var(--maroon)}
+
+/* Flip */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.flip{perspective:900px;background:none;border:0;padding:0;min-height:190px;text-align:left;color:var(--ink)}
+.flip .in{position:relative;width:100%;height:100%;min-height:190px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.front{background:var(--maroon);color:#FFFBF0;justify-content:space-between}
+:root[data-theme="dark"] .front{background:#4A1A18}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .front{background:#4A1A18}}
+.front .L{font-family:var(--display);font-size:3rem;line-height:1;color:#E8B53D}
+.front small{font-family:var(--mono);font-size:.72rem;opacity:.8}
+.back{background:var(--surface);border:2px solid var(--mustard);transform:rotateY(180deg);font-size:.92rem;overflow:auto}
+.back b{font-family:var(--display);font-size:1.05rem;color:var(--maroon)}
+@media(max-width:720px){.flips{grid-template-columns:1fr}.flip,.flip .in{min-height:170px}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.statcol{display:grid;gap:12px;align-content:start;min-width:0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat b{font-family:var(--display);font-size:2rem;color:var(--maroon);font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.stat span{font-size:.9rem;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:.9rem}
+.bar .track{height:14px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--mustard);border-radius:3px}
+.bar .v{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.src{font-size:.78rem;color:var(--muted);margin-top:8px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+
+/* Quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 12px;color:var(--ink);text-align:left}
+.opt:hover{border-color:var(--mustard)}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.why{margin-top:8px;font-size:.9rem;color:var(--muted)}
+
+/* Ripple */
+.ripple{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.pond{position:relative;aspect-ratio:1;max-width:100%;width:min(380px,100%);margin:0 auto}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--mustard);display:grid;place-items:start center;transition:transform .5s ease,opacity .5s ease}
+.ring span{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--bg);padding:0 6px;margin-top:-.8em;color:var(--mustard-ink)}
+.ring.off{transform:scale(.6);opacity:.15}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;background:var(--maroon);color:#FFFBF0;border:0;font-family:var(--display);font-size:.9rem;padding:6px}
+:root[data-theme="dark"] .core{background:#E8B53D;color:#1A1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .core{background:#E8B53D;color:#1A1110}}
+.ripinfo{display:grid;gap:10px;min-width:0}
+.ripinfo .stat b{font-size:1.2rem}
+@media(max-width:720px){.ripple{grid-template-columns:1fr}}
+
+/* Survey */
+.lk{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lk .sc{display:flex;gap:6px}
+.lk .sc button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--mono)}
+.lk .sc button.on{background:var(--maroon);color:#FFFBF0;border-color:var(--maroon)}
+:root[data-theme="dark"] .lk .sc button.on{color:#1A1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lk .sc button.on{color:#1A1110}}
+.scale-key{display:flex;justify-content:flex-end;font-family:var(--mono);font-size:.72rem;color:var(--muted);gap:8px}
+@media(max-width:620px){.lk{grid-template-columns:1fr}}
+.btn{background:var(--maroon);color:#FFFBF0;border:0;border-radius:6px;padding:10px 18px;font-weight:600}
+:root[data-theme="dark"] .btn{color:#1A1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#1A1110}}
+.btn.ghost{background:transparent;color:var(--maroon);border:2px solid var(--maroon)}
+.report{margin-top:16px;background:var(--surface);border:2px solid var(--mustard);border-radius:8px;padding:18px;display:grid;gap:12px;animation:rise .4s ease}
+.report h3{color:var(--maroon)}
+.report .bar{grid-template-columns:150px 1fr 44px}
+.report .fill{transition:width .8s ease}
+
+/* Blind spot */
+.blind{background:var(--maroon);color:#FFFBF0;border-radius:10px;padding:clamp(20px,4vw,36px);display:grid;gap:16px}
+:root[data-theme="dark"] .blind{background:#3A1514}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blind{background:#3A1514}}
+.blind h2{color:#E8B53D}
+.blind .eyebrow{color:#F1CF7B}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bgrid div{border-top:2px solid #E8B53D;padding-top:8px;font-size:.92rem}
+.bgrid b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#F1CF7B}
+@media(max-width:720px){.bgrid{grid-template-columns:1fr 1fr}}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer output{font-family:var(--mono);font-size:2.2rem;font-variant-numeric:tabular-nums;color:#E8B53D}
+.timer button{background:#E8B53D;color:#6A1B1A;border:0;border-radius:6px;padding:8px 14px;font-weight:700}
+.blind ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.submit{display:inline-block;background:#E8B53D;color:#6A1B1A;font-weight:700;padding:10px 18px;border-radius:6px;text-decoration:none}
+
+.watch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.watch a{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink);text-decoration:none;display:grid;gap:4px}
+.watch a:hover{border-color:var(--mustard)}
+.watch small{font-family:var(--mono);color:var(--mustard-ink);font-size:.72rem}
+@media(max-width:720px){.watch{grid-template-columns:1fr}}
+
+footer{padding-block:36px;text-align:center;color:var(--muted);font-family:var(--display);font-style:italic;border-top:1px solid var(--line);margin-top:40px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-family:var(--mono);font-size:.82rem;transition:.3s;z-index:30;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="hud"><div class="wrap">
+  <div class="logo" aria-hidden="true">द</div>
+  <div class="hud-title">LEARN WITH DINESH SIR · ENTREPRENEURSHIP · UNIT 1</div>
+  <div class="xp"><span id="xpn">0 IP</span><div class="xpbar"><i id="xpbar"></i></div><span class="rank" id="rank">Intern</span></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Introductory class · From Harappa to Startup India</span>
+  <h1>Every big company in India started as <em>one person</em> noticing a problem.</h1>
+  <p class="lede">Today we travel 4,700 years in one class. You will meet traders, mill owners, a licence system that made founders wait for years, a 1991 reform that opened the doors, and the startup nation you are about to enter. Tap, sort, guess and argue. Every real interaction earns you Insight Points.</p>
+  <div class="hook">
+    <div><b>2.23 lakh+</b><span>DPIIT recognised startups in India as of 31 March 2026</span></div>
+    <div><b>55,200+</b><span>startups recognised in FY 2025-26 alone, the highest ever in one year</span></div>
+    <div><b>61</b><span>Indian unicorns in the Hurun Global Unicorn Index 2026, with Bengaluru home to 25</span></div>
+  </div>
+</div></header>
+
+<div class="wrap map" aria-label="Learning map">
+  <svg viewBox="0 0 1000 120" role="img">
+    <title>Learning map of today's class</title>
+    <path d="M60 60 C 200 10, 260 110, 400 60 S 600 10, 700 60 S 880 110, 940 60" fill="none" stroke="var(--mustard)" stroke-width="3" stroke-dasharray="6 6"/>
+    <a href="#b1"><circle cx="60" cy="60" r="16" fill="var(--maroon)"/><text x="60" y="100" text-anchor="middle">1 Who</text></a>
+    <a href="#b2"><circle cx="235" cy="60" r="16" fill="var(--maroon)"/><text x="235" y="100" text-anchor="middle">2 Roots</text></a>
+    <a href="#b3"><circle cx="400" cy="60" r="16" fill="var(--maroon)"/><text x="400" y="100" text-anchor="middle">3 1991</text></a>
+    <a href="#b4"><circle cx="570" cy="60" r="16" fill="var(--maroon)"/><text x="570" y="100" text-anchor="middle">4 Startup India</text></a>
+    <a href="#b5"><circle cx="745" cy="60" r="16" fill="var(--maroon)"/><text x="745" y="100" text-anchor="middle">5 Ripples</text></a>
+    <a href="#blind"><circle cx="940" cy="60" r="16" fill="var(--mustard)"/><text x="940" y="100" text-anchor="middle">Blind Spot</text></a>
+  </svg>
+</div>
+
+<main>
+<!-- BLOCK 1 -->
+<section class="block" id="b1"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Block 1 · The spark</span><h2>Who is an entrepreneur?</h2>
+  <p class="lede">Before the definition, trust your gut. Tap a person, then tap the box you think they belong in.</p></div>
+  <div class="chips" id="people"></div>
+  <div class="bins">
+    <button class="bin" data-bin="E"><h4>Entrepreneur</h4></button>
+    <button class="bin" data-bin="I"><h4>Intrapreneur</h4></button>
+    <button class="bin" data-bin="N"><h4>Not (yet) an entrepreneur</h4></button>
+  </div>
+  <p class="feedback" id="sortfb">Pick a person first.</p>
+  <div class="anchor" style="margin-top:18px"><span class="eyebrow">Anchor definition</span>
+    <p>An entrepreneur identifies an opportunity, takes the risk of building a venture around it, and creates value and jobs. Entrepreneurship is the process of building, managing and scaling that venture with clear, goal driven strategy.</p></div>
+  <div class="ask"><b>Ask the class</b>Is the chaiwala outside our gate an entrepreneur? What would have to change for your answer to flip?</div>
+</div></section>
+
+<!-- BLOCK 2 -->
+<section class="block" id="b2"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Block 2 · Time machine</span><h2>4,700 years of Indian enterprise</h2>
+  <p class="lede">Tap each era. Look out for the Fact check notes: your reading has a few slips, and a good entrepreneur always verifies before believing.</p></div>
+  <div class="eras" id="eras" role="tablist"></div>
+  <div id="eraPanel"></div>
+</div></section>
+
+<!-- BLOCK 3 -->
+<section class="block" id="b3"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Block 3 · The turning point</span><h2>1991: the year the licence came off</h2>
+  <p class="lede">Imagine you want to start a scooter factory. Flip between the two years and compare the journey.</p></div>
+  <div class="toggle" role="group" aria-label="Choose year"><button id="y85" class="on">1985</button><button id="y95">1995</button></div>
+  <div class="journey" id="journey"></div>
+  <p class="verdict" id="verdict"></p>
+  <div class="flips" id="flips">
+    <button class="flip"><div class="in"><div class="face front"><span class="L">L</span><div><h3>Liberalisation</h3><small>TAP TO FLIP</small></div></div>
+      <div class="face back"><b>Fewer permissions</b>Industrial licensing scrapped for most sectors. Private players allowed in banking and capital markets. HDFC Bank and ICICI Bank both got going as private banks in 1994.</div></div></button>
+    <button class="flip"><div class="in"><div class="face front"><span class="L">P</span><div><h3>Privatisation</h3><small>TAP TO FLIP</small></div></div>
+      <div class="face back"><b>Shrinking the state's share</b>Disinvestment in public sector units and fewer sectors reserved for the government, so private founders could compete where only PSUs stood before.</div></div></button>
+    <button class="flip"><div class="in"><div class="face front"><span class="L">G</span><div><h3>Globalisation</h3><small>TAP TO FLIP</small></div></div>
+      <div class="face back"><b>Open to the world</b>FDI and FPI welcomed, import tariffs cut, the rupee made more market linked. Infosys, Wipro and TCS scaled by serving global clients from Bengaluru and Pune.</div></div></button>
+  </div>
+  <div class="ask"><b>Ask the class</b>The reading says 1991 mostly helped big companies. Do you agree? Who was still left out until 2016?</div>
+</div></section>
+
+<!-- BLOCK 4 -->
+<section class="block" id="b4"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Block 4 · Startup nation</span><h2>Startup India, ten years on</h2>
+  <p class="lede">Launched on 16 January 2016, now celebrated as National Startup Day. Here is where the numbers stand today.</p></div>
+  <div class="stats">
+    <div class="statcol">
+      <div class="stat"><b>2.23 lakh+</b><span>DPIIT recognised startups, as of 31 March 2026</span></div>
+      <div class="stat"><b>23.36 lakh+</b><span>direct jobs reported by recognised startups</span></div>
+      <div class="stat"><b>6,789</b><span>recognised startups marked closed or dissolved by January 2026. Failure is part of the story too.</span></div>
+    </div>
+    <div class="statcol">
+      <h3>Top states by recognised startups</h3>
+      <div class="bars">
+        <div class="bar"><span>Maharashtra</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">38,660</span></div>
+        <div class="bar"><span>Karnataka</span><div class="track"><div class="fill" style="width:58.5%"></div></div><span class="v">22,600</span></div>
+        <div class="bar"><span>Uttar Pradesh</span><div class="track"><div class="fill" style="width:56.8%"></div></div><span class="v">21,960</span></div>
+      </div>
+      <p class="src">Sources: Ministry of Commerce and Industry data reported by Inc42 and Manorama Yearbook (April 2026); Hurun Global Unicorn Index 2026.</p>
+      <div class="ask" style="margin-top:6px"><b>Puzzle</b>Bengaluru is the unicorn capital, yet Karnataka is not number one in startup count. Why might that be?</div>
+    </div>
+  </div>
+  <h3 style="margin:28px 0 12px">Which Startup India benefit is this?</h3>
+  <div id="benefitQuiz"></div>
+</div></section>
+
+<!-- BLOCK 5 -->
+<section class="block" id="b5"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Block 5 · Ripple effect</span><h2>One startup, many ripples</h2>
+  <p class="lede">Drop a food delivery startup into a city and watch the effects spread outward. Tap the centre, then tap again for each ring.</p></div>
+  <div class="ripple">
+    <div class="pond" id="pond">
+      <div class="ring off" style="inset:0"><span>Social change</span></div>
+      <div class="ring off" style="inset:12%"><span>Infrastructure</span></div>
+      <div class="ring off" style="inset:24%"><span>Related services</span></div>
+      <div class="ring off" style="inset:34%"><span>Jobs</span></div>
+      <button class="core" id="drop">Drop the startup</button>
+    </div>
+    <div class="ripinfo" id="ripinfo"><div class="stat"><b>Ring 0</b><span>Nothing yet. Tap the centre to launch.</span></div></div>
+  </div>
+  <h3 style="margin:28px 0 12px">Direct effect or indirect effect?</h3>
+  <div id="ripQuiz"></div>
+  <div class="ask"><b>Ask the class</b>Shark Tank India made founders into household names. Has it helped Indian entrepreneurship, or has it made starting up look easier than it is?</div>
+</div></section>
+
+<!-- SELF CHECK -->
+<section class="block" id="dna"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Self check</span><h2>Your Founder DNA</h2>
+  <p class="lede">Eight statements, no right answers. Rate yourself honestly from 1 (not me) to 5 (totally me) and get your personal report.</p></div>
+  <div class="scale-key"><span>1 not me</span><span>5 totally me</span></div>
+  <div id="survey"></div>
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="genReport">Generate my report</button><span class="feedback" id="surveyfb" style="margin:0;align-self:center"></span></div>
+  <div id="report"></div>
+</div></section>
+
+<!-- BLIND SPOT -->
+<section class="block" id="blind"><div class="wrap">
+  <div class="blind">
+    <span class="eyebrow">The Blind Spot · Group activity</span>
+    <h2>The Problem Hunt</h2>
+    <p>Every venture in today's story began with an irritation someone refused to ignore. Your team has 15 minutes to find one that everyone around you has stopped noticing.</p>
+    <div class="bgrid">
+      <div><b>GROUPS</b>5 to 6 students</div>
+      <div><b>ROLES</b>1 spokesperson, 1 scribe</div>
+      <div><b>TIME</b>15 min hunt, 60 sec pitch</div>
+      <div><b>OUTPUT</b>One problem card per team</div>
+    </div>
+    <ol>
+      <li>List five daily frustrations around campus, your hostel, your commute or your family business.</li>
+      <li>Pick the one that hurts the most people, most often.</li>
+      <li>Answer: who suffers, what do they do about it today, and what would they pay to make it go away?</li>
+      <li>Name the era from today's timeline your idea would have been impossible in, and why.</li>
+      <li>Spokesperson pitches in 60 seconds. The class votes with a show of hands for the problem worth solving.</li>
+    </ol>
+    <div class="timer"><output id="clock">15:00</output><button id="tStart">Start</button><button id="tReset">Reset</button></div>
+    <p>Debrief: Which problems were invisible until someone said them out loud? That blindness is where opportunities hide.</p>
+    <div><a class="submit" id="submitLink" href="#" target="_blank" rel="noopener">Submit your problem card</a></div>
+  </div>
+</div></section>
+
+<!-- WATCH -->
+<section class="block"><div class="wrap">
+  <div class="bhead"><span class="eyebrow">Before next class</span><h2>Watch, then come ready to argue</h2></div>
+  <div class="watch">
+    <a href="https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action" target="_blank" rel="noopener"><small>TED</small><b>How great leaders inspire action</b>Simon Sinek on starting with why. Which Indian founder starts with why?</a>
+    <a href="https://www.youtube.com/@SonyLIV/search?query=shark%20tank%20india" target="_blank" rel="noopener"><small>OFFICIAL CHANNEL</small><b>Shark Tank India pitches</b>Pick one pitch. Was the problem real, or was the founder in love with the product?</a>
+    <a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener"><small>STARTUP INDIA</small><b>The official portal</b>Find one scheme you could actually use if you started up after graduation.</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">With love, Dinesh Sir<br><span style="font-size:.85rem">Be inspired and keep inspiring.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script>
+/* Teacher setting: paste your Google Form or Classroom link here */
+const SUBMIT_URL = "https://forms.google.com/";
+
+let booted=false, xp=0; const earned=new Set();
+const RANKS=[[0,"Intern"],[40,"Analyst"],[90,"Manager"],[150,"Director"],[220,"Vice President"],[300,"CEO"]];
+const rankOf=v=>RANKS.filter(r=>v>=r[0]).pop()[1];
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function addXP(n,key,msg){
+  if(!booted||earned.has(key))return; earned.add(key);
+  const before=rankOf(xp); xp+=n;
+  document.getElementById('xpn').textContent=xp+" IP";
+  document.getElementById('xpbar').style.width=Math.min(100,xp/300*100)+"%";
+  const after=rankOf(xp); document.getElementById('rank').textContent=after;
+  if(after!==before){toast("Promoted to "+after+"!"); if(window.confetti) confetti({particleCount:90,spread:70,origin:{y:.2},colors:['#E8B53D','#6A1B1A','#FFFBF0']})}
+  else toast("+"+n+" IP · "+(msg||"Nice"));
+}
+
+/* Block 1 sorter */
+const people=[
+ ["Ravi turns his one tea stall into four, hires three helpers","E","He spotted demand, risked his savings and created jobs. Size does not decide it."],
+ ["Neha, a salaried bank clerk with a steady job","N","Valuable work, but no venture and no venture risk of her own."],
+ ["An Instagram home baker taking 40 orders a week","E","Small, yes. Still an opportunity spotted and a venture run at her own risk."],
+ ["A Tata engineer who builds a new product line inside the company","I","An intrapreneur: entrepreneurial thinking with the company's money and risk."],
+ ["A kirana owner who adds UPI and WhatsApp home delivery","E","Innovation inside an old business. Entrepreneurs keep reinventing."],
+ ["A person who only buys shares of listed companies","N","An investor. Capital matters, but they are not building the venture."]
+];
+let pick=null, sorted=0;
+const pe=document.getElementById('people');
+people.forEach((p,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0];b.onclick=()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');pick=i;document.getElementById('sortfb').textContent="Now tap a box."};pe.appendChild(b)});
+document.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{
+  if(pick===null){document.getElementById('sortfb').textContent="Pick a person first.";return}
+  const p=people[pick], ok=p[1]===bin.dataset.bin, d=document.createElement('div');
+  d.className='placed '+(ok?'ok':'no'); d.textContent=(ok?"Right: ":"Rethink: ")+p[2];
+  bin.appendChild(d); pe.children[pick].classList.add('done'); pe.children[pick].classList.remove('sel');
+  if(ok) addXP(5,'sort'+pick,"Good call");
+  document.getElementById('sortfb').textContent=(++sorted===people.length)?"All sorted. Did anything surprise you?":"Pick the next person.";
+  pick=null;
+});
+
+/* Block 2 timeline */
+const eras=[
+ ["2700 BCE","Harappan traders","Indus Valley merchants traded beads, cotton and copper as far as Mesopotamia, using standard weights and seals that worked like early brand marks.","If a seal was a brand, what is the oldest brand you can name?",""],
+ ["1600s","Mughal era and the spice routes","Indian textiles, spices and crafts were in demand from the Arab world, Africa and Europe. Gujarati and Bengali merchants financed long trade voyages.","Why would a merchant fund a ship that might not return?",""],
+ ["1600 to 1757","East India Company","Chartered in 1600 as a trading company, it gained control of Bengal after Plassey in 1757 and turned trade into territorial rule. It linked Indian markets, but largely for British profit.","A company that ended up ruling a country: what does that say about unchecked corporate power?",""],
+ ["1854","First cotton mill","Cowasji Nanabhai Davar set up the Bombay Spinning and Weaving Company, widely counted as the start of India's modern mill industry.","Why did textiles come before every other industry?","Your reading spells him Kawasji Dover. The record says Cowasji Nanabhai Davar."],
+ ["1868 to 1907","The Tata foundation","Jamsetji Tata started a trading firm in 1868, opened Empress Mills in Nagpur in 1877, and dreamed of steel. Tata Steel (TISCO) was set up in 1907 under Dorabji Tata, after Jamsetji's death.","Jamsetji never saw his steel plant. Would you start something you might not live to see?","The reading credits the 1874 cotton mill to JRD Tata. Empress Mills (1877) was Jamsetji's. JRD came later, in aviation."],
+ ["1932","Wings for India","JRD Tata, India's first licensed pilot, flew the first Tata Air Lines mail flight from Karachi to Bombay. It later became Air India.","Air India went to the government in 1953 and back to Tata in 2022. What does that loop tell you?",""],
+ ["1956","Licence Raj begins","The Industrial Policy Resolution of 1956 and the Mahalanobis model put heavy industry in state hands. Private firms needed licences for capacity, location and imports.","Who benefits when every factory needs a government permit?","The reading says the Mahalanobis model aimed to support entrepreneurs. It actually prioritised public sector heavy industry, which is why private founders struggled."],
+ ["1991","LPG reforms","Facing a foreign exchange crisis, PM P V Narasimha Rao and Finance Minister Manmohan Singh launched liberalisation, privatisation and globalisation.","Crisis forced the reform. Do crises create entrepreneurs?",""],
+ ["2016 to today","Startup nation","Startup India (16 Jan 2016) brought DPIIT recognition, tax breaks, a Fund of Funds and easier compliance. India now has over 2.23 lakh recognised startups.","What will the next decade's founders build that today's cannot?","The reading lists NITI Aayog as a scheme and mentions firms like Innova8 and Zinerr. NITI Aayog is the government's policy think tank, and those names are not reliable examples."]
+];
+const er=document.getElementById('eras'), ep=document.getElementById('eraPanel');
+function showEra(i){
+  [...er.children].forEach((c,j)=>{c.classList.toggle('on',i===j);c.setAttribute('aria-selected',i===j)});
+  const e=eras[i];
+  ep.innerHTML=`<div class="panel"><div class="yr">${e[0].split(' ')[0]}</div><div class="story"><h3>${e[1]}</h3><p>${e[2]}</p><div class="ask" style="margin:0"><b>Think</b>${e[3]}</div>${e[4]?`<div class="fix"><b>FACT CHECK</b><br>${e[4]}</div>`:''}</div></div>`;
+  addXP(e[4]?6:4,'era'+i,e[4]?"Fact checked":"Era explored");
+}
+eras.forEach((e,i)=>{const b=document.createElement('button');b.className='era';b.setAttribute('role','tab');b.innerHTML=`<small>${e[0]}</small>${e[1]}`;b.onclick=()=>showEra(i);er.appendChild(b)});
+
+/* Block 3 licence toggle */
+const J={
+ "1985":[["Apply for an industrial licence for your scooter plant","Wait in Delhi files"],["Capacity is capped: you may build only the number of units approved","No scaling"],["Need a separate import licence for every foreign machine","More waiting"],["Big firms need MRTP clearance to expand","Growth is suspect"],["Customers book and wait. Bajaj Chetak buyers famously waited years for delivery","Demand you cannot serve"]],
+ "1995":[["Most industries delicensed: just register and file a memorandum","Start in months"],["Build as many scooters as the market wants","Scale freely"],["Import technology with lower tariffs, invite foreign partners via FDI","Learn from the best"],["Private banks like HDFC and ICICI compete to lend","Easier credit"],["Customers now have choices, so you must compete on quality","Market decides"]]
+};
+function setYear(y){
+  document.getElementById('y85').classList.toggle('on',y==="1985");document.getElementById('y95').classList.toggle('on',y==="1995");
+  document.getElementById('journey').innerHTML=J[y].map((s,i)=>`<div class="step" style="animation-delay:${i*60}ms"><div><b>${s[0]}</b><br><span style="color:var(--muted);font-size:.88rem">${s[1]}</span></div></div>`).join('');
+  document.getElementById('verdict').textContent=y==="1985"?"Verdict: permission was the product. Years before your first scooter.":"Verdict: the customer is the product. Months to market.";
+}
+document.getElementById('y85').onclick=()=>{setYear("1985");addXP(4,'y85',"Licence Raj felt")};
+document.getElementById('y95').onclick=()=>{setYear("1995");addXP(4,'y95',"1991 unlocked")};
+document.querySelectorAll('.flip').forEach((f,i)=>f.onclick=()=>{f.classList.toggle('on');addXP(4,'flip'+i,"Card flipped")});
+
+/* Quiz builder */
+function quiz(el,qs,prefix){
+  qs.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>${q[0]}</p><div class="opts"></div><div class="why" hidden></div>`;
+    const o=d.querySelector('.opts'), w=d.querySelector('.why');
+    q[1].forEach((t,ti)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1;
+      b.classList.add(ti===q[2]?'right':'wrong'); o.children[q[2]].classList.add('right');
+      w.hidden=false; w.textContent=q[3];
+      if(ti===q[2]) addXP(8,prefix+qi,"Correct");
+    };o.appendChild(b)});
+    el.appendChild(d);
+  });
+}
+quiz(document.getElementById('benefitQuiz'),[
+ ["A startup self certifies compliance with several labour and environment laws instead of waiting for inspections.",["Ease of doing business","Access to funding","Networking"],0,"Self certification cuts paperwork and inspection delays in the early years."],
+ ["SIDBI manages a Fund of Funds that invests in venture funds, which then invest in startups.",["Tax benefits","Access to funding","Market access"],1,"The Fund of Funds for Startups puts government capital behind private venture funds."],
+ ["An eligible startup claims a 100% deduction on profits for three consecutive years out of its first ten.",["Tax benefits","Skill development","Ease of doing business"],0,"That is the Section 80-IAC tax holiday for eligible recognised startups."],
+ ["A government department drops its prior turnover and experience rules so a young startup can bid for a contract.",["Networking","Market access","Access to funding"],1,"Relaxed public procurement norms open the government as a customer."]
+],'ben');
+quiz(document.getElementById('ripQuiz'),[
+ ["The startup hires 200 delivery partners.",["Direct effect","Indirect effect"],0,"They work for the venture itself, so it is direct employment."],
+ ["A packaging firm in Peenya doubles its staff to supply eco friendly boxes.",["Direct effect","Indirect effect"],1,"Jobs created outside the startup, because of it, are indirect."],
+ ["Restaurants that once relied only on walk-ins now earn half their revenue online.",["Direct effect","Indirect effect"],1,"Money flows through the wider market. That is the indirect ripple."]
+],'rip');
+
+/* Ripple pond */
+const ripData=[
+ ["Ring 1 · Jobs","Delivery partners, engineers, support staff. The direct jobs everyone sees first."],
+ ["Ring 2 · Related services","CAs, lawyers, ad agencies, cloud providers, packaging makers. Every startup is someone else's customer."],
+ ["Ring 3 · Infrastructure","Co-working spaces, better roads, metro demand. Think of how Koramangala and HSR Layout changed."],
+ ["Ring 4 · Social change","Home cooks become earners, women run cloud kitchens, people expect service in 30 minutes. Habits shift."]
+];
+let ring=0; const rings=[...document.querySelectorAll('.ring')].reverse();
+document.getElementById('drop').onclick=()=>{
+  if(ring>=4){ring=0;rings.forEach(r=>r.classList.add('off'));document.getElementById('drop').textContent="Drop the startup";document.getElementById('ripinfo').innerHTML='<div class="stat"><b>Ring 0</b><span>Reset. Tap the centre to launch again.</span></div>';return}
+  rings[ring].classList.remove('off');
+  const r=ripData[ring];
+  document.getElementById('ripinfo').insertAdjacentHTML(ring===0?'afterbegin':'beforeend',`<div class="stat" style="animation:rise .35s ease"><b>${r[0]}</b><span>${r[1]}</span></div>`);
+  if(ring===0) document.getElementById('ripinfo').lastElementChild.remove();
+  addXP(4,'ring'+ring,"Ripple spread");
+  ring++; document.getElementById('drop').textContent=ring>=4?"Reset":"Next ripple";
+};
+
+/* Founder DNA survey */
+const dims=["Opportunity spotting","Risk appetite","Resilience","Execution"];
+const items=[
+ ["I often notice small problems around me that nobody fixes.",0],["I think of ways to earn from things I am already good at.",0],
+ ["I am comfortable trying something even if I might fail publicly.",1],["I would choose an uncertain bigger reward over a safe smaller one.",1],
+ ["When something fails, I bounce back within a day or two.",2],["Criticism makes me improve rather than quit.",2],
+ ["I finish what I start, even when it gets boring.",3],["I can get a group of friends to work on a plan together.",3]
+];
+const ans=Array(items.length).fill(0), sv=document.getElementById('survey');
+items.forEach((it,i)=>{
+  const row=document.createElement('div');row.className='lk';
+  row.innerHTML=`<span>${it[0]}</span><div class="sc">${[1,2,3,4,5].map(n=>`<button aria-label="${n}">${n}</button>`).join('')}</div>`;
+  row.querySelectorAll('button').forEach((b,bi)=>b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[i]=bi+1});
+  sv.appendChild(row);
+});
+const blurbs=[
+ "You see what others walk past. Your next step: test whether people would pay for your fix.",
+ "You are willing to jump. Pair that courage with research so your risks are calculated ones.",
+ "You get back up. That is the trait founders say matters most in year two.",
+ "You get things done. Teams with ideas need someone exactly like you."
+];
+document.getElementById('genReport').onclick=()=>{
+  if(ans.includes(0)){document.getElementById('surveyfb').textContent=`Rate all statements first (${ans.filter(a=>a).length} of ${items.length} done).`;return}
+  document.getElementById('surveyfb').textContent="";
+  const s=dims.map((_,d)=>items.reduce((a,it,i)=>a+(it[1]===d?ans[i]:0),0));
+  const top=s.indexOf(Math.max(...s));
+  const r=document.getElementById('report');
+  r.innerHTML=`<div class="report"><span class="eyebrow">Your Founder DNA report</span><h3>Your strongest strand: ${dims[top]}</h3><p>${blurbs[top]}</p><div class="bars">${dims.map((d,i)=>`<div class="bar"><span>${d}</span><div class="track"><div class="fill" style="width:0" data-w="${s[i]/10*100}"></div></div><span class="v">${s[i]}/10</span></div>`).join('')}</div><p style="font-size:.88rem;color:var(--muted)">This is a reflection prompt, not a test. Find a classmate whose strongest strand is different from yours. That is how founding teams form.</p></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>r.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+  addXP(15,'dna',"Report ready");
+};
+
+/* Blind spot timer */
+let left=900,tick=null;const clock=document.getElementById('clock');
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+":"+String(s%60).padStart(2,'0');
+document.getElementById('tStart').onclick=function(){
+  if(tick){clearInterval(tick);tick=null;this.textContent="Resume";return}
+  this.textContent="Pause"; addXP(10,'hunt',"Problem Hunt on");
+  tick=setInterval(()=>{left--;clock.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(tick);tick=null;clock.textContent="Pitch!";toast("Time up. Spokespeople, stand up!")}},1000);
+};
+document.getElementById('tReset').onclick=()=>{clearInterval(tick);tick=null;left=900;clock.textContent=fmt(left);document.getElementById('tStart').textContent="Start"};
+document.getElementById('submitLink').href=SUBMIT_URL;
+
+/* Initial renders: no points */
+showEra(0); setYear("1985");
+booted=true;
+</script>
