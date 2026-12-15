@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Business Model Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: maroon hero, a sticky mini canvas that follows the lesson, a learning map, six teaching blocks, then a builder where students fill their own canvas. */
+:root{
+  --mustard:#E8B53D; --maroon:#6A1B1A; --cream:#FFFBF0;
+  --bg:#FFFBF0; --surface:#FFFFFF; --surface2:#F7EFDC; --ink:#2A1714; --muted:#6F5C54; --line:#E9DCC2;
+  --accent:#6A1B1A; --accent-soft:#F3E2C0; --btn-bg:#6A1B1A; --btn-fg:#FFFBF0;
+  --hero:#6A1B1A; --hero-ink:#FFFBF0; --hero-muted:#EBCFC4;
+  --n-yellow:#FFE27A; --n-pink:#FFB8CA; --n-mint:#B9EFD1; --n-sky:#B7DBFF; --n-orange:#FFC690; --n-lilac:#DCCBFF; --note-ink:#2A1714;
+  --good:#23794A; --good-soft:#DDF3E5; --bad:#B3261E; --bad-soft:#FBE1DE;
+  --f-display: Georgia, "Times New Roman", serif;
+  --f-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Space Mono", ui-monospace, Consolas, monospace;
+  --f-hand: Caveat, "Segoe Print", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1A1110; --surface:#241817; --surface2:#2D1E1C; --ink:#F6ECDF; --muted:#C2B0A4; --line:#3D2B28;
+  --accent:#F0C559; --accent-soft:#3A2A1E; --btn-bg:#E8B53D; --btn-fg:#22130F;
+  --hero:#3E0F0E; --hero-ink:#FFF4E2; --hero-muted:#D9B9AC;
+  --good:#6FD39A; --good-soft:#1E3327; --bad:#FF8A80; --bad-soft:#3A1E1C; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#1A1110; --surface:#241817; --surface2:#2D1E1C; --ink:#F6ECDF; --muted:#C2B0A4; --line:#3D2B28;
+  --accent:#F0C559; --accent-soft:#3A2A1E; --btn-bg:#E8B53D; --btn-fg:#22130F;
+  --hero:#3E0F0E; --hero-ink:#FFF4E2; --hero-muted:#D9B9AC;
+  --good:#6FD39A; --good-soft:#1E3327; --bad:#FF8A80; --bad-soft:#3A1E1C; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+svg,iframe,video,canvas,img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+a{color:var(--accent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;background:var(--btn-bg);color:var(--btn-fg);font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.btn.small{padding:7px 14px;font-size:.85rem}
+.btn.vid{background:#0F4C7A;color:#fff}
+.btn.vid small{font-family:var(--f-mono);font-weight:400;opacity:.85}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding-block:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted)}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--mustard);color:#5a1514;display:grid;place-items:center;font-family:var(--f-display);font-size:1.6rem;font-weight:700;transform:rotate(-4deg)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:700;margin-top:18px;letter-spacing:-.01em}
+.hero h1 em{color:var(--mustard);font-style:italic}
+.swoosh{display:block;width:min(340px,70%);height:22px;margin-top:4px}
+.swoosh path{fill:none;stroke:var(--mustard);stroke-width:5;stroke-linecap:round}
+.lede{font-size:clamp(1rem,1.6vw,1.16rem);color:var(--hero-muted);max-width:54ch;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:var(--f-mono);font-size:.74rem;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,251,240,.28);color:var(--hero-ink)}
+.hero .btnrow{margin-top:22px}
+.hero .btn{background:var(--mustard);color:#2A1714}
+.hero .btn.ghost{background:transparent;color:var(--hero-ink);box-shadow:inset 0 0 0 2px rgba(255,251,240,.6)}
+.heroart{background:rgba(255,251,240,.08);border-radius:18px;padding:14px;border:1px solid rgba(255,251,240,.18)}
+.heroart .bmc{gap:6px}
+.heroart .cell{padding:8px 7px;min-height:80px}
+.heroart .cell .nm{font-size:.55rem;letter-spacing:0;padding-right:0;display:block}
+.heroart .cell .tx{display:none}
+.heroart .bmc .c-vp,.heroart .bmc .c-kp,.heroart .bmc .c-cs{min-height:166px}
+.heroart .cell::after{display:none}
+.heroart .cap{font-family:var(--f-hand);font-size:1.35rem;color:var(--mustard);text-align:center;margin-top:8px}
+
+/* canvas grid (anatomy, Jio, gallery, builder) */
+.bmc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"kp ka vp cr cs" "kp kr vp ch cs" "co co co rs rs";gap:8px}
+.cell{position:relative;border-radius:10px;padding:10px 11px;min-height:96px;text-align:left;border:2px solid transparent;background:var(--c,var(--n-yellow));color:var(--note-ink);box-shadow:0 10px 14px -12px rgba(40,18,10,.6);font:inherit;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.cell .nm{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;opacity:.8;padding-right:16px;overflow-wrap:anywhere}
+.cell .tx{font-size:.84rem}
+.cell.q .tx{opacity:.55}
+button.cell{cursor:pointer;transition:transform .15s}
+button.cell:hover{transform:translateY(-3px) rotate(-.6deg)}
+button.cell.on{border-color:var(--maroon);box-shadow:0 0 0 3px var(--mustard),0 10px 14px -12px rgba(40,18,10,.6)}
+button.cell.done::after,.cell.done::after{content:"\2713";position:absolute;right:8px;top:6px;font-weight:700;color:var(--good)}
+.cell.blur .tx{filter:blur(6px);user-select:none}
+.c-kp{grid-area:kp}.c-ka{grid-area:ka}.c-kr{grid-area:kr}.c-vp{grid-area:vp}.c-cr{grid-area:cr}.c-ch{grid-area:ch}.c-cs{grid-area:cs}.c-co{grid-area:co}.c-rs{grid-area:rs}
+.bmc .c-vp,.bmc .c-kp,.bmc .c-cs{min-height:190px}
+.sides{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* sticky mini canvas */
+.mini{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.mini .wrap{display:flex;align-items:center;gap:16px;padding-block:7px}
+.mm{display:grid;grid-template-columns:repeat(5,22px);grid-template-areas:"kp ka vp cr cs" "kp kr vp ch cs" "co co co rs rs";gap:3px;flex:none}
+.mm button{border:0;border-radius:4px;background:var(--c);height:14px;padding:0;position:relative;font-family:var(--f-mono);font-size:.56rem;font-weight:700;color:var(--note-ink);display:grid;place-items:center;opacity:.55;transition:opacity .2s,transform .2s}
+.mm button.c-kp,.mm button.c-vp,.mm button.c-cs{height:31px}
+.mm button.done{opacity:1}
+.mm button.now{opacity:1;box-shadow:0 0 0 2px var(--maroon);transform:scale(1.12);z-index:1}
+.minit{font-size:.84rem;line-height:1.25;min-width:0}
+.minit b{font-family:var(--f-display);font-size:1rem;color:var(--accent);display:block}
+.minit span{color:var(--muted);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.04em}
+
+/* learning map */
+.mapsec{padding-block:clamp(26px,4vw,44px)}
+.kicker{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mapsec h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--accent);margin-top:6px}
+.lmap{overflow:hidden;margin-top:12px}
+.lmap svg{display:block;width:100%;height:auto}
+.lmap .route{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.lmap .nd{cursor:pointer}
+.lmap .nd rect{transition:transform .2s ease;transform-box:fill-box;transform-origin:center}
+.lmap .nd:hover rect{transform:scale(1.08) rotate(-2deg)}
+.lmap text{font-family:var(--f-body);fill:var(--ink)}
+.lmap .num{font-family:var(--f-hand);font-weight:700;fill:#2A1714;font-size:34px}
+
+/* blocks */
+.block{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.blabel{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.bnum{width:64px;height:58px;background:var(--mustard);color:#2A1714;font-family:var(--f-hand);font-weight:700;font-size:2.4rem;display:grid;place-items:center;transform:rotate(-4deg);box-shadow:0 10px 16px -10px rgba(0,0,0,.6)}
+.blabel h2{font-size:clamp(1.7rem,3.6vw,2.6rem);color:var(--accent)}
+.btime{font-family:var(--f-mono);font-size:.74rem;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--ink);white-space:nowrap}
+.sub{font-size:1.1rem;color:var(--muted);margin-top:10px;max-width:68ch}
+.stack{display:grid;gap:22px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid2>*{min-width:0}
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:0 20px 40px -34px rgba(60,20,10,.5)}
+.wtag{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wtag .d{width:8px;height:8px;border-radius:50%;background:var(--mustard);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(232,181,61,0)}0%{box-shadow:0 0 0 0 rgba(232,181,61,.7)}}
+.widget h3{font-size:clamp(1.25rem,2.2vw,1.55rem);margin-top:6px}
+.whelp{color:var(--muted);margin-top:6px;font-size:.95rem;max-width:72ch}
+.widget>.btnrow,.widget>.wbody{margin-top:16px}
+.anchor{background:var(--surface2);border-radius:16px;padding:clamp(16px,2.4vw,24px);position:relative}
+.anchor .cite{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.anchor h4{font-size:1.25rem;margin-top:6px;color:var(--accent)}
+.anchor ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.anchor p{margin-top:8px}
+.k{font-weight:700;color:var(--accent)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--good-soft);color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.info{background:var(--accent-soft);color:var(--ink)}
+input[type=text],input[type=number],textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mustard);box-shadow:0 0 0 3px rgba(232,181,61,.3)}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+.inrow>input{flex:1 1 200px}
+
+/* block cards */
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,28px);box-shadow:0 20px 40px -34px rgba(60,20,10,.5)}
+.bhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bbadge{width:54px;height:50px;background:var(--c);color:#2A1714;font-family:var(--f-hand);font-weight:700;font-size:2rem;display:grid;place-items:center;transform:rotate(-3deg);box-shadow:0 8px 12px -8px rgba(0,0,0,.6)}
+.bhead h3{font-size:clamp(1.3rem,2.6vw,1.85rem);color:var(--accent)}
+.side{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.dict{margin-top:16px;border:2px solid var(--maroon);border-radius:12px;padding:12px 16px;background:var(--surface2);position:relative}
+:root[data-theme="dark"] .dict{border-color:var(--mustard)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dict{border-color:var(--mustard)}}
+.dict .lab{position:absolute;top:-11px;left:14px;background:var(--mustard);color:#2A1714;font-family:var(--f-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:999px}
+.dict p{font-family:var(--f-display);font-size:clamp(1.05rem,1.8vw,1.25rem);line-height:1.45}
+.asks{margin:14px 0 0;padding-left:20px;display:grid;gap:4px;color:var(--ink)}
+.tlab{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.tps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tp{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600;transition:all .15s}
+.tp:hover{border-color:var(--mustard)}
+.tp.seen{background:var(--accent-soft)}
+.tp.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.tdet{margin-top:10px;padding:12px 16px;border-radius:12px;background:var(--surface2);min-height:56px}
+.tdet b{font-family:var(--f-display);color:var(--accent)}
+.tdet .eg{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.exs>div{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:.93rem}
+.exs .fl{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.check{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.check .q{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.92rem;transition:background .2s}
+.opt:hover{border-color:var(--mustard)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt[disabled]{cursor:default}
+.mistake{margin-top:14px;padding:9px 14px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:.9rem}
+.mistake b{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.bstack{display:grid;gap:22px;margin-top:26px}
+
+/* sorter, quiz, lists */
+.sortlist{display:grid;gap:10px;margin-top:14px}
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface2);transition:background .3s}
+.sortrow.ok{background:var(--good-soft)}
+.sortrow.no{background:var(--bad-soft)}
+.seg{display:inline-flex;flex-wrap:wrap;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 12px;font-size:.82rem;font-weight:600}
+.seg button.on{background:var(--btn-bg);color:var(--btn-fg)}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mchips .opt{font-size:.85rem;padding:7px 12px}
+.progress{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px;font-family:var(--f-mono);font-size:.8rem}
+.progress .bar{flex:1 1 200px;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mustard),#d48a1f);border-radius:999px;transition:width .5s ease}
+
+/* case + gallery */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tab{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem}
+.tab.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.spot{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--hero);color:var(--hero-ink)}
+.spot b{color:var(--mustard)}
+.askbox{margin-top:14px;padding:12px 16px;border-left:6px solid var(--mustard);background:var(--surface2);border-radius:0 12px 12px 0}
+
+/* weak block game */
+.scen{margin-top:14px}
+.scen h4{font-size:1.1rem}
+.mist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.mcard{border:0;text-align:left;padding:14px;border-radius:12px;background:var(--c);color:var(--note-ink);font-family:var(--f-hand);font-weight:700;font-size:1.3rem;line-height:1.1;min-height:92px;box-shadow:0 12px 16px -12px rgba(40,18,10,.55);transition:transform .15s}
+.mcard:hover{transform:rotate(-1.5deg) translateY(-2px)}
+.mcard small{display:block;font-family:var(--f-body);font-weight:500;font-size:.82rem;line-height:1.35;margin-top:8px;opacity:.9}
+
+/* builder */
+.bsel{display:grid;gap:8px}
+.bld .bmc .cell{min-height:120px;cursor:default}
+.bld .bmc .c-vp,.bld .bmc .c-kp,.bld .bmc .c-cs{min-height:250px}
+.bld .cell .nm{display:flex;justify-content:space-between;gap:6px}
+.nlist{display:grid;gap:5px;margin:6px 0}
+.nn{display:flex;gap:6px;align-items:flex-start;background:rgba(255,255,255,.62);border-radius:7px;padding:4px 7px;font-size:.82rem;line-height:1.25;border-left:5px solid var(--sc,#999)}
+.nn button{margin-left:auto;border:0;background:none;padding:0 2px;font-size:1rem;line-height:1;opacity:.6}
+.addrow{display:grid;gap:5px;margin-top:auto}
+.addrow input,.addrow select{padding:6px 8px;font-size:.82rem;border-radius:7px;background:#fff;color:#2A1714;border-color:rgba(0,0,0,.18)}
+.addrow button{border:0;border-radius:7px;background:var(--maroon);color:#FFFBF0;font-weight:700;font-size:.78rem;padding:6px}
+.segdef{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.segtag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;background:var(--sc);color:#2A1714}
+.cohrow{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start;margin-top:8px;font-size:.92rem}
+.cohrow .t{font-weight:700}
+.cohrow .ok{color:var(--good)}.cohrow .no{color:var(--bad)}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.units label{font-size:.8rem;color:var(--muted);font-family:var(--f-mono)}
+.role{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.role>div{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:.86rem}
+.role b{display:block;font-family:var(--f-display);color:var(--accent);font-size:1rem}
+.ctimer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.ring{width:64px;height:64px}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:var(--line)}
+.ring .pr{stroke:var(--mustard);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .3s linear}
+.ring text{font-family:var(--f-mono);font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.rub{display:grid;gap:8px;margin-top:12px}
+.rrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface2)}
+.rrow small{display:block;color:var(--muted);font-size:.82rem}
+.score{font-family:var(--f-display);font-size:2rem;color:var(--accent)}
+
+/* video modal */
+.vm{position:fixed;inset:0;z-index:100;background:rgba(20,8,6,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.vm.on{display:flex}
+.vbox{width:min(960px,100%);background:var(--surface);border-radius:16px;overflow:hidden}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-weight:600;font-size:.95rem}
+.vscreen{aspect-ratio:16/9;background:#000}
+.vscreen iframe{width:100%;height:100%;border:0;display:block}
+.vfoot{padding:10px 14px;font-size:.85rem;color:var(--muted)}
+
+footer{background:var(--hero);color:var(--hero-muted);text-align:center;padding-block:34px}
+footer .sign{font-family:var(--f-hand);font-weight:700;font-size:2rem;color:var(--mustard)}
+footer .tag{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+
+/* HUD + toasts */
+.hud{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 18px 36px -18px rgba(0,0,0,.55);min-width:178px}
+.hud .r1{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hud .r2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px}
+.hud .rank{font-family:var(--f-display);font-weight:700;font-size:1.05rem;color:var(--accent)}
+.hud .pts{font-family:var(--f-mono);font-weight:700;font-variant-numeric:tabular-nums}
+.hud .xb{height:6px;border-radius:999px;background:var(--line);margin-top:6px;overflow:hidden}
+.hud .xb i{display:block;height:100%;width:0;background:var(--mustard);border-radius:999px;transition:width .6s ease}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;display:grid;gap:8px;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{background:var(--ink);color:var(--bg);font-size:.88rem;font-weight:600;padding:9px 16px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(0,0,0,.6);animation:tin .3s ease}
+@keyframes tin{from{opacity:0;transform:translateY(14px)}}
+
+/* responsive */
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .exs{grid-template-columns:1fr}
+  .role{grid-template-columns:repeat(2,1fr)}
+  .bmc{grid-template-columns:1fr;grid-template-areas:none}
+  .bmc .cell{grid-area:auto !important;order:var(--o,0);min-height:0 !important}
+  .units{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .blabel{grid-template-columns:auto 1fr}
+  .btime{grid-column:1 / -1;justify-self:start}
+  .sortrow{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr}
+  .hud{min-width:0;padding:8px 11px}
+  .hud .r1{display:none}
+  .minit span{display:none}
+  .mm{grid-template-columns:repeat(5,18px)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<!-- HUD -->
+<div class="hud" aria-live="polite">
+  <div class="r1"><span>Insight Points</span><span id="nextRank">next: Analyst</span></div>
+  <div class="r2"><span class="rank" id="rankName">Intern</span><span class="pts" id="pts">0 IP</span></div>
+  <div class="xb"><i id="xpBar"></i></div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="logo">&#2342;</span><span>Learn with Dinesh Sir &middot; Entrepreneurship</span></div>
+      <h1>The Business Model <em>Canvas</em></h1>
+      <svg class="swoosh" viewBox="0 0 340 22" aria-hidden="true"><path d="M4 14 C 80 4, 170 22, 250 10 S 320 8, 336 12"/></svg>
+      <p class="lede">An idea is not a business. A business is an idea plus who it serves, how it reaches them, how it earns, and what it costs to run. Today you learn the one page that holds all of it. Then you draw your own.</p>
+      <div class="chips"><span class="chip">9 blocks</span><span class="chip">Jio, Zerodha, Amul, Airbnb and more</span><span class="chip">about 3 sessions</span><span class="chip">you build a canvas</span></div>
+      <div class="btnrow"><a class="btn" href="#b0">Start the lesson</a><a class="btn ghost" href="#b5">Jump to build</a></div>
+    </div>
+    <div class="heroart">
+      <div id="heroCanvas" class="bmc" aria-label="The nine blocks. Tap one to jump to it."></div>
+      <div class="cap">nine blocks, one page. tap a block to jump to it :)</div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY MINI CANVAS -->
+<div class="mini" id="mini">
+  <div class="wrap">
+    <div class="mm" id="mm" role="navigation" aria-label="Canvas progress"></div>
+    <div class="minit"><b id="miniName">The big idea</b><span id="miniSub">0 of 9 blocks checked</span></div>
+  </div>
+</div>
+
+<!-- LEARNING MAP -->
+<section class="mapsec">
+  <div class="wrap">
+    <div class="kicker">Learning map &middot; tap a stop to jump</div>
+    <h2>From a business idea to a canvas you can defend</h2>
+    <div class="lmap">
+      <svg viewBox="0 0 1000 215" role="img" aria-label="Six stops: The big idea, Market side, Infrastructure side, Jio case, More canvases, Your turn">
+        <path class="route" d="M80,70 C150,70 150,140 220,140 S290,70 360,70 S430,140 500,140 S570,70 640,70 S710,140 780,140 S850,70 920,70"/>
+        <g class="nd" data-go="b0"><rect x="48" y="40" width="64" height="58" fill="#FFE27A" transform="rotate(-4 80 69)"/><text class="num" x="80" y="72" text-anchor="middle" dominant-baseline="central">1</text><text x="80" y="24" text-anchor="middle" font-size="15" font-weight="600">The big idea</text></g>
+        <g class="nd" data-go="b1"><rect x="188" y="111" width="64" height="58" fill="#FFB8CA" transform="rotate(3 220 140)"/><text class="num" x="220" y="142" text-anchor="middle" dominant-baseline="central">2</text><text x="220" y="196" text-anchor="middle" font-size="15" font-weight="600">Market side</text></g>
+        <g class="nd" data-go="b2"><rect x="328" y="41" width="64" height="58" fill="#B9EFD1" transform="rotate(-3 360 70)"/><text class="num" x="360" y="72" text-anchor="middle" dominant-baseline="central">3</text><text x="360" y="24" text-anchor="middle" font-size="15" font-weight="600">Infrastructure side</text></g>
+        <g class="nd" data-go="b3"><rect x="468" y="111" width="64" height="58" fill="#B7DBFF" transform="rotate(4 500 140)"/><text class="num" x="500" y="142" text-anchor="middle" dominant-baseline="central">4</text><text x="500" y="196" text-anchor="middle" font-size="15" font-weight="600">Jio on one page</text></g>
+        <g class="nd" data-go="b4"><rect x="608" y="41" width="64" height="58" fill="#FFC690" transform="rotate(-3 640 70)"/><text class="num" x="640" y="72" text-anchor="middle" dominant-baseline="central">5</text><text x="640" y="24" text-anchor="middle" font-size="15" font-weight="600">More canvases</text></g>
+        <g class="nd" data-go="b5"><rect x="748" y="111" width="64" height="58" fill="#DCCBFF" transform="rotate(3 780 140)"/><text class="num" x="780" y="142" text-anchor="middle" dominant-baseline="central">6</text><text x="780" y="196" text-anchor="middle" font-size="15" font-weight="600">Your turn</text></g>
+        <g><text x="920" y="104" text-anchor="middle" font-size="15" font-weight="600">Your canvas</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 1: THE BIG IDEA -->
+<section class="block" id="b0">
+  <div class="wrap">
+    <div class="blabel"><div class="bnum">1</div><h2>The big idea</h2><div class="btime">about 20 min</div></div>
+    <p class="sub">Before the nine blocks, one question: what exactly is a business model, and why does a one page picture beat a long report?</p>
+    <div class="stack">
+      <div class="grid2">
+        <div class="anchor">
+          <div class="cite">Osterwalder and Pigneur, Business Model Generation (2010)</div>
+          <h4>Write this down</h4>
+          <ul>
+            <li>A <span class="k">business model</span> describes the rationale of how an organisation <span class="k">creates, delivers and captures value</span>.</li>
+            <li>The <span class="k">Business Model Canvas</span> is a one page tool with nine building blocks. Alexander Osterwalder proposed it in 2005 from his PhD work, supervised by Yves Pigneur.</li>
+            <li>The <span class="k">right side</span> of the canvas is the market. The <span class="k">left side</span> is what it takes to serve that market. The <span class="k">Value Proposition</span> sits in the middle.</li>
+            <li>One canvas describes <span class="k">one business model</span>, not a whole company.</li>
+          </ul>
+        </div>
+        <div class="anchor">
+          <div class="cite">Bridge from last class</div>
+          <h4>Blue Ocean meets the canvas</h4>
+          <p>Your ERRC grid decided <span class="k">what new value</span> to offer. The canvas shows <span class="k">how the business runs</span> around that offer: who buys, how they find you, what you earn, what you must own and pay for.</p>
+          <p>Yellow Tail raised ease of choice and cut wine jargon. The canvas asks what that means for customers, channels, partners and cost.</p>
+          <div class="btnrow" style="margin-top:14px"><button class="btn vid" data-vid="QoAOzMTLP5s">&#9654; Business Model Canvas Explained <small>2:20</small></button></div>
+          <p class="small mono" style="margin-top:8px;font-size:.74rem;color:var(--muted)">Strategyzer, the company founded by Osterwalder</p>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Tap and explore</div>
+        <h3>Meet the nine blocks</h3>
+        <p class="whelp">Tap each block to see the question it answers. Find all nine to earn points.</p>
+        <div class="wbody">
+          <div class="sides"><span>Left: what it takes</span><span>Middle: the offer</span><span>Right: the market</span></div>
+          <div id="anat" class="bmc"></div>
+          <div class="tdet" id="anatDet"><b>Tap a block.</b> <span class="eg">Each one answers a single question about the business.</span></div>
+          <div class="progress"><span id="anatN">0 / 9 found</span><div class="bar"><i id="anatBar"></i></div></div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Quick sort</div>
+        <h3>Left side, middle or right side?</h3>
+        <p class="whelp">Right side: the market and the money coming in. Left side: infrastructure and the money going out. Middle: the offer. Place all nine.</p>
+        <div class="sortlist" id="sortList"></div>
+        <div class="fb" id="sortFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 2: MARKET SIDE -->
+<section class="block" id="b1">
+  <div class="wrap">
+    <div class="blabel"><div class="bnum">2</div><h2>The market side</h2><div class="btime">about 55 min</div></div>
+    <p class="sub">Start with the customer. If the first two blocks are weak, nothing on the left side can save the model. Five blocks, one at a time: write the line, explore the types, check yourself.</p>
+    <div class="bstack" id="stkR"></div>
+  </div>
+</section>
+
+<!-- BLOCK 3: INFRASTRUCTURE SIDE -->
+<section class="block" id="b2">
+  <div class="wrap">
+    <div class="blabel"><div class="bnum">3</div><h2>The infrastructure side</h2><div class="btime">about 40 min</div></div>
+    <p class="sub">Once the market is clear, ask what the business must have, do and pay for to deliver it. Four blocks.</p>
+    <div class="bstack" id="stkL"></div>
+  </div>
+</section>
+
+<!-- BLOCK 4: JIO -->
+<section class="block" id="b3">
+  <div class="wrap">
+    <div class="blabel"><div class="bnum">4</div><h2>Jio on one page</h2><div class="btime">about 15 min</div></div>
+    <p class="sub">You met Jio in the Blue Ocean class. Now read it as a business model. Try to answer each block yourself in your head, then tap to reveal.</p>
+    <div class="stack">
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Case canvas &middot; class reading from public sources</div>
+        <h3>Reliance Jio</h3>
+        <p class="whelp">Over 524 million customers as of March 2026 (Reliance annual report 2025-26). This is a teaching reading, not an official canvas published by Jio.</p>
+        <div class="wbody">
+          <div id="jio" class="bmc"></div>
+          <div class="progress"><span id="jioN">0 / 9 revealed</span><div class="bar"><i id="jioBar"></i></div></div>
+          <div class="btnrow" style="margin-top:12px"><button class="btn small ghost" id="jioAll">Reveal all</button><button class="btn small vid" data-vid="uObiQCVjrSE">&#9654; The 2016 Jio reveal <small>3:12</small></button></div>
+        </div>
+        <div class="askbox"><b>Ask the class:</b> Which single block could a competitor not copy quickly?<div class="fb info show" style="margin-top:8px"><span id="jioA1" style="display:none">The network and the customer base. Both took years and huge fixed spending to build.</span><button class="btn small ghost" id="jioR1">Show a possible answer</button></div></div>
+        <div class="askbox"><b>Ask the class:</b> Where does the Blue Ocean ERRC show up on this canvas?<div class="fb info show" style="margin-top:8px"><span id="jioA2" style="display:none">Eliminate voice charges and Raise data affordability both land in Value Propositions, and change what Revenue Streams look like.</span><button class="btn small ghost" id="jioR2">Show a possible answer</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 5: MORE CANVASES -->
+<section class="block" id="b4">
+  <div class="wrap">
+    <div class="blabel"><div class="bnum">5</div><h2>More canvases, and a test</h2><div class="btime">about 30 min</div></div>
+    <p class="sub">The same nine blocks describe very different businesses. Browse six, then spot the weak block in five broken canvases.</p>
+    <div class="stack">
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Gallery &middot; class reading</div>
+        <h3>Six companies, one frame</h3>
+        <p class="whelp">Pick a company. Look at the block marked in the banner, then compare it with another company.</p>
+        <div class="tabs" id="galTabs"></div>
+        <div class="spot" id="galSpot"></div>
+        <div class="wbody"><div id="gal" class="bmc"></div></div>
+        <div class="progress"><span id="galN">0 / 6 viewed</span><div class="bar"><i id="galBar"></i></div></div>
+        <p class="small" id="galSrc" style="font-size:.8rem;color:var(--muted);margin-top:10px"></p>
+      </div>
+
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Spot the weak block</div>
+        <h3>Something is wrong with this canvas</h3>
+        <p class="whelp">Read the mini canvas. Tap the one block that is flawed.</p>
+        <div class="scen" id="scen"></div>
+        <div class="fb" id="scenFb"></div>
+        <div class="btnrow" style="margin-top:12px"><button class="btn small" id="scenNext" style="display:none">Next canvas</button></div>
+      </div>
+
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Match it</div>
+        <h3>Which block is this?</h3>
+        <p class="whelp">Nine real facts. Each belongs to a different block.</p>
+        <div id="match"></div>
+      </div>
+
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Seven mistakes</div>
+        <h3>The mistakes first drafts make</h3>
+        <p class="whelp">Tap each sticky note to read why it fails. Read them before you build.</p>
+        <div class="mist" id="mist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 6: YOUR TURN -->
+<section class="block" id="b5">
+  <div class="wrap">
+    <div class="blabel"><div class="bnum">6</div><h2>Your turn: build your canvas</h2><div class="btime">about 45 min</div></div>
+    <p class="sub">Work in your team. Use your Phase I idea, or a practice idea if you are warming up. Fill the blocks in the order you learned. Then run the coherence check and swap with another team.</p>
+    <div class="stack">
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Team set up</div>
+        <h3>Roles, idea and timer</h3>
+        <div class="role">
+          <div><b>Spokesperson</b>Presents the canvas in 60 seconds.</div>
+          <div><b>Scribe</b>Types the notes into the canvas.</div>
+          <div><b>Customer voice</b>Speaks as the customer and says what they need.</div>
+          <div><b>Banker</b>Checks that revenue covers cost.</div>
+          <div><b>Challenger</b>Asks "why would they pay for this?"</div>
+        </div>
+        <div class="btnrow" style="margin-top:14px"><button class="btn small" id="spin">Give us a practice idea</button><span id="idea" class="k" style="font-family:var(--f-display);font-size:1.1rem"></span></div>
+        <div class="ctimer">
+          <svg class="ring" viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="27"/><circle class="pr" id="ringP" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/><text x="32" y="32" id="ringT">25:00</text></svg>
+          <button class="btn small" id="tStart">Start 25 minutes</button><button class="btn small ghost" id="tReset">Reset</button>
+        </div>
+      </div>
+
+      <div class="widget bld">
+        <div class="wtag"><span class="d"></span>Canvas builder</div>
+        <h3>Our canvas</h3>
+        <p class="whelp">Start in Customer Segments: add each segment by name. In the next blocks you can tag a note to a segment. Colours help you trace each segment across the canvas.</p>
+        <div class="wbody"><div id="bld" class="bmc"></div></div>
+        <div class="units">
+          <div><label for="uPrice">Price we charge per customer per month (Rs)</label><input type="number" id="uPrice" min="0" inputmode="decimal" placeholder="e.g. 199"></div>
+          <div><label for="uCost">Cost to serve one customer per month (Rs)</label><input type="number" id="uCost" min="0" inputmode="decimal" placeholder="e.g. 120"></div>
+          <div><label>Margin per customer</label><div class="score" id="uMargin">&nbsp;</div></div>
+        </div>
+        <div class="btnrow" style="margin-top:16px"><button class="btn" id="cohBtn">Run the coherence check</button><button class="btn ghost" id="copyBtn">Copy our canvas</button><a class="btn ghost" id="subBtn" target="_blank" rel="noopener" style="display:none">Submit to the class form</a></div>
+        <div id="coh"></div>
+      </div>
+
+      <div class="widget">
+        <div class="wtag"><span class="d"></span>Peer review &middot; gallery walk</div>
+        <h3>Score another team's canvas</h3>
+        <p class="whelp">Each criterion is worth 0, 1 or 2 marks, so the total is out of 10. Suggested split for the Phase II business model marks; adjust it to your department rubric.</p>
+        <div class="rub" id="rub"></div>
+        <div style="margin-top:14px;display:grid;gap:8px">
+          <label class="small" for="rv1" style="font-size:.85rem;color:var(--muted)">One thing that is clear</label><input type="text" id="rv1">
+          <label class="small" for="rv2" style="font-size:.85rem;color:var(--muted)">One gap</label><input type="text" id="rv2">
+          <label class="small" for="rv3" style="font-size:.85rem;color:var(--muted)">One question for the team</label><input type="text" id="rv3">
+        </div>
+        <div class="btnrow" style="margin-top:14px"><div class="score" id="rubTot">0 / 10</div><button class="btn small" id="rubCopy">Copy my review</button></div>
+        <div class="fb" id="rubFb"></div>
+      </div>
+
+      <div class="anchor">
+        <div class="cite">Take it with you</div>
+        <h4>Five lines to remember</h4>
+        <ul>
+          <li>Start with the customer. Be specific about who.</li>
+          <li>A value proposition solves a problem. It is not a feature list.</li>
+          <li>Every segment needs a way in, a relationship and someone who pays.</li>
+          <li>The left side exists only to serve the right side.</li>
+          <li>Revenue must be larger than cost. Then test it with real customers.</li>
+        </ul>
+        <p style="margin-top:10px"><b>Next:</b> turn the riskiest block into a test, then build the prototype for Phase II.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="vbox">
+    <div class="vtop"><span id="vtitle">Video</span><button class="btn small ghost" id="vclose">Close</button></div>
+    <div class="vscreen" id="vscreen"></div>
+    <div class="vfoot">If the video does not play here, <a id="vlink" href="#" target="_blank" rel="noopener">open it on YouTube</a>.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="sign">With love, Dinesh Sir</div>
+    <div class="tag">Be inspired and keep inspiring &middot; Learn with Dinesh Sir</div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script>
+/* THE BUSINESS MODEL CANVAS · Learn with Dinesh Sir
+   Paste your Google Form or Classroom link into SUBMIT_URL to show a Submit button for the team canvas. */
+var SUBMIT_URL = "";
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+/* ---------- XP / HUD ---------- */
+var booted = false, xp = 0;
+var RANKS = [[0, "Intern"], [40, "Analyst"], [90, "Manager"], [150, "Director"], [220, "Vice President"], [300, "CEO"]];
+var awarded = {};
+function rankOf(p) { var r = 0; RANKS.forEach(function (x, i) { if (p >= x[0]) r = i; }); return r; }
+function hud() {
+  var r = rankOf(xp), nx = RANKS[r + 1];
+  $("#rankName").textContent = RANKS[r][1];
+  $("#pts").textContent = xp + " IP";
+  $("#nextRank").textContent = nx ? "next: " + nx[1] : "top rank";
+  var lo = RANKS[r][0], hi = nx ? nx[0] : lo + 1;
+  $("#xpBar").style.width = (nx ? Math.min(100, (xp - lo) / (hi - lo) * 100) : 100) + "%";
+}
+function toast(msg) {
+  var t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  var box = $("#toasts"); box.appendChild(t);
+  while (box.children.length > 2) box.removeChild(box.firstChild);
+  setTimeout(function () { t.remove(); }, 1900);
+}
+function boom(n) { if (window.confetti && !RM) { try { confetti({ particleCount: n || 90, spread: 70, origin: { y: .75 }, colors: ["#E8B53D", "#6A1B1A", "#FFB8CA", "#B9EFD1", "#B7DBFF"] }); } catch (e) {} } }
+function award(key, pts, msg) {
+  if (!booted) return;
+  if (key) { if (awarded[key]) return; awarded[key] = 1; }
+  var before = rankOf(xp); xp += pts; hud();
+  toast("+" + pts + " IP · " + msg);
+  var after = rankOf(xp);
+  if (after > before) setTimeout(function () { toast("Promoted to " + RANKS[after][1] + "!"); boom(140); }, 600);
+}
+hud();
+
+/* ---------- DATA: the nine blocks ---------- */
+var ORDER = ["cs", "vp", "ch", "cr", "rs", "kr", "ka", "kp", "co"];
+var BK = {
+  cs: { n: 1, name: "Customer Segments", col: "#FFE27A", q: "Who are we creating value for?" },
+  vp: { n: 2, name: "Value Propositions", col: "#FFB8CA", q: "What value do we deliver, and which problem do we solve?" },
+  ch: { n: 3, name: "Channels", col: "#B9EFD1", q: "How do customers find, buy and receive it?" },
+  cr: { n: 4, name: "Customer Relationships", col: "#B7DBFF", q: "What kind of relationship do we keep with each segment?" },
+  rs: { n: 5, name: "Revenue Streams", col: "#FFC690", q: "For what value are customers willing to pay, and how?" },
+  kr: { n: 6, name: "Key Resources", col: "#DCCBFF", q: "Which assets do we need to deliver this?" },
+  ka: { n: 7, name: "Key Activities", col: "#C9F0A8", q: "Which things must we do really well?" },
+  kp: { n: 8, name: "Key Partnerships", col: "#A8E6E0", q: "Who helps us, so we do not do everything ourselves?" },
+  co: { n: 9, name: "Cost Structure", col: "#F4B8B0", q: "What are the most important costs of this model?" }
+};
+
+var CARDS = {
+  cs: {
+    side: "Right side: the market",
+    def: "Customer Segments are the different groups of people or organisations an enterprise aims to reach and serve.",
+    ask: ["No business serves everyone. Group customers when their needs, behaviour or willingness to pay differ.", "Ask: for whom are we creating value, and who is our most important customer?", "A segment is a group you can describe in one line and find in real life."],
+    tl: "Five types of customer segment",
+    types: [
+      ["Mass market", "One large group with similar needs.", "Amul milk for almost every household; Netflix for anyone with a screen."],
+      ["Niche market", "A small, specific group.", "Royal Enfield for riders who want a classic heavy bike; Ferrari."],
+      ["Segmented", "One market split into groups with slightly different needs.", "Jio serves mobile consumers, home broadband users and enterprises with different plans."],
+      ["Diversified", "Two or more unrelated segments.", "Amazon serves online shoppers and cloud customers; Reliance serves retail, telecom and energy customers."],
+      ["Multi-sided platform", "Two or more linked groups that need each other.", "Zomato links diners, restaurants and delivery partners; Airbnb links hosts and guests."]
+    ],
+    ex: ["Zomato links diners, restaurants and delivery partners. Take any one of them away and the model stops.", "Airbnb links guests who want a place to stay with hosts who want extra income."],
+    check: { q: "Zomato connects diners, restaurants and delivery partners. Which type of segment is this?", o: ["Mass market", "Multi-sided platform", "Niche market"], a: 1, why: "Three linked groups that each need the others: a multi-sided platform." },
+    mistake: "Writing \"everyone\" or \"all youth\". Name a group you can find, such as first-year hostel students within a 5 minute walk of the main gate."
+  },
+  vp: {
+    side: "Middle: the offer",
+    def: "The Value Proposition is the bundle of products and services that creates value for a specific customer segment. It is the reason a customer chooses one company over another.",
+    ask: ["It solves a customer problem or satisfies a customer need.", "Ask: what value do we deliver, which problem do we solve, which needs do we satisfy?", "This is the block your Blue Ocean ERRC grid feeds. Eliminate and reduce make it cheaper or simpler. Raise and create make it new."],
+    tl: "Eleven elements that create value (Business Model Generation)",
+    types: [
+      ["Newness", "Meets a need customers never knew they had.", "The first smartphones."],
+      ["Performance", "A better product or service.", "Faster 5G speeds."],
+      ["Customisation", "Made for each customer or segment.", "A tailor-made suit; Stitch Fix styling boxes."],
+      ["Getting the job done", "Helps the customer finish a task.", "Zomato gets dinner sorted in 30 minutes."],
+      ["Design", "Stands out by how it looks and feels.", "Apple devices."],
+      ["Brand or status", "Using it says something about you.", "A Rolex watch."],
+      ["Price", "The same value at a lower price.", "Jio data at launch; Zerodha zero brokerage on delivery."],
+      ["Cost reduction", "Helps customers cut their own costs.", "Cloud computing replaces buying servers."],
+      ["Risk reduction", "Lowers the customer's risk.", "A used car with a warranty."],
+      ["Accessibility", "Makes something reachable for new customers.", "Jio 4G for the mass market."],
+      ["Convenience or usability", "Easier to use or get.", "Netflix on every screen; UPI payments."]
+    ],
+    ex: ["Zerodha: price (zero brokerage on equity delivery; for intraday, 0.03% or Rs 20 per executed order, whichever is lower) and convenience (an account that opens online, free for individuals).", "Netflix: convenience (watch anything, any time, on any screen) and newness (original series)."],
+    check: { q: "Zerodha's zero brokerage on delivery trades mainly creates value through...", o: ["Newness", "Price", "Brand or status"], a: 1, why: "Same service, much lower cost to the customer: price." },
+    mistake: "Listing features, such as \"40 features, AI and dark mode\". State the problem solved and the benefit gained."
+  },
+  ch: {
+    side: "Right side: the market",
+    def: "Channels describe how a company communicates with its customer segments and reaches them to deliver the value proposition.",
+    ask: ["Channels do five jobs, which are the five phases of a customer's journey.", "An own channel is direct: website, app, own stores, sales force. A partner channel is indirect: retailers, distributors, wholesalers.", "Own channels give control and margin. Partner channels give reach."],
+    tl: "Five channel phases",
+    types: [
+      ["1 Awareness", "How do customers first hear about us?", "Amul's hoardings and ads; Jio's launch campaign."],
+      ["2 Evaluation", "How do they judge our offer?", "Plan comparison pages; Airbnb reviews."],
+      ["3 Purchase", "How do they buy?", "Paying for a plan in the MyJio app."],
+      ["4 Delivery", "How do they receive it?", "A Zomato delivery partner brings the food to your door."],
+      ["5 After sales", "How do we support them later?", "In-app support; Airbnb's help for guests and hosts."]
+    ],
+    ex: ["Jio reaches customers through the MyJio app, its own stores and retail partners.", "Airbnb uses only its own website and app. Every step happens on the platform."],
+    check: { q: "A customer pays for a plan inside the MyJio app. Which channel phase is this?", o: ["Awareness", "Purchase", "After sales"], a: 1, why: "Paying is the purchase phase." },
+    mistake: "A segment with no way in. If you cannot say how they find and buy it, the segment is not real yet. Small-town tailors with basic phones will not find you through an Instagram ad."
+  },
+  cr: {
+    side: "Right side: the market",
+    def: "Customer Relationships describe the type of relationship a company builds with each customer segment.",
+    ask: ["A company builds relationships for three reasons: to acquire customers, to retain them, and to boost sales by selling more to them.", "Each segment can need a different relationship."],
+    tl: "Six types of relationship",
+    types: [
+      ["Personal assistance", "A human helps during or after the sale.", "A bank branch officer."],
+      ["Dedicated personal assistance", "One named person for one customer.", "A relationship manager for a private banking client."],
+      ["Self-service", "The company gives tools, the customer helps themselves.", "Zerodha's app and its Varsity learning site."],
+      ["Automated services", "Self-service plus personalised automation.", "Netflix recommendations."],
+      ["Communities", "Customers help each other.", "Zerodha's TradingQ&A forum; Airbnb guest and host reviews."],
+      ["Co-creation", "Customers help make the product.", "YouTube creators; LEGO Ideas."]
+    ],
+    ex: ["Zerodha mixes self-service (app), education (Varsity) and community (TradingQ&A) with very few human agents.", "Netflix uses automation: it learns what you watch and suggests the next show."],
+    check: { q: "Netflix suggesting your next show is which type of relationship?", o: ["Automated services", "Dedicated personal assistance", "Co-creation"], a: 0, why: "Personalised, with no human involved: automated services." },
+    mistake: "Assuming self-service suits everyone. A first-time senior citizen user may need a person, not an app."
+  },
+  rs: {
+    side: "Right side: money in",
+    def: "Revenue Streams represent the cash a company generates from each customer segment. Costs must be subtracted from revenue to get earnings.",
+    ask: ["Ask: for what value is each segment truly willing to pay, how do they pay now, and how would they prefer to pay?", "A model can have one stream or several. Each can have a different pricing method.", "Fixed pricing: list price, by product feature, by customer segment, by volume. Dynamic pricing: negotiation, yield management, real-time market prices, auctions."],
+    tl: "Seven types of revenue stream",
+    types: [
+      ["Asset sale", "Selling ownership of a product.", "Amul butter."],
+      ["Usage fee", "The more a customer uses, the more they pay.", "A cab ride; a hotel night."],
+      ["Subscription fee", "Recurring payment for continuous access.", "Netflix; a Jio prepaid or postpaid plan."],
+      ["Lending, renting or leasing", "Temporary right to use an asset.", "Car rental."],
+      ["Licensing", "Permission to use protected intellectual property.", "Marvel licensing its characters."],
+      ["Brokerage fee", "A fee for connecting two parties.", "Zerodha's brokerage per order; Zomato's commission; Airbnb's service fee."],
+      ["Advertising", "A fee for promoting a product or brand.", "Restaurants paying Zomato for sponsored listings."]
+    ],
+    ex: ["Zomato earns a commission from restaurants, a per-order platform fee from customers, advertising, and a Gold subscription.", "Paytm gives small merchants a free QR code, then earns from device subscriptions, payment processing fees and loan distribution for partners."],
+    check: { q: "Zerodha's flat fee per executed order is best called a...", o: ["Asset sale", "Brokerage fee", "Licensing fee"], a: 1, why: "A fee for connecting a buyer and a seller through the exchange: a brokerage fee." },
+    mistake: "Writing \"advertising\" without saying who pays. Advertisers pay, not users, so you must first win a user group big enough to sell to."
+  },
+  kr: {
+    side: "Left side: infrastructure",
+    def: "Key Resources are the most important assets required to make a business model work.",
+    ask: ["They let a company create and offer the value proposition, reach markets, keep relationships and earn revenue.", "Resources can be owned, leased, or acquired from partners.", "Ask: which resources do our value proposition, channels, relationships and revenue streams require?"],
+    tl: "Four types of key resource",
+    types: [
+      ["Physical", "Buildings, vehicles, machines, networks, outlets.", "Amul's milk collection and cold chain network; Jio's mobile and fibre network."],
+      ["Intellectual", "Brands, patents, copyrights, data, customer databases.", "The Amul brand; Netflix's content library and viewing data."],
+      ["Human", "People with special skills.", "Jio's network engineers; Zerodha's technology team."],
+      ["Financial", "Cash, credit lines, an option pool.", "Jio was built with the financial backing of Reliance Industries."]
+    ],
+    ex: ["Amul: collection centres, cold chain and plants (physical), the brand (intellectual), millions of farmer members.", "Netflix: its content library and the viewing data behind its recommendations."],
+    check: { q: "Amul's milk collection centres and cold chain are which type of key resource?", o: ["Physical", "Human", "Financial"], a: 0, why: "Buildings, equipment and networks are physical resources." },
+    mistake: "Listing every asset. Keep only the ones the model cannot work without."
+  },
+  ka: {
+    side: "Left side: infrastructure",
+    def: "Key Activities are the most important things a company must do to make its business model work.",
+    ask: ["Like key resources, activities are needed to create the value proposition, reach markets, keep relationships and earn revenue.", "Activities differ by model. Software firms write code; a cooperative collects milk."],
+    tl: "Three categories of key activity",
+    types: [
+      ["Production", "Designing, making and delivering a product in quantity.", "Amul's procurement, processing and packaging of milk products."],
+      ["Problem solving", "Finding new solutions for individual customers.", "Consultancies; hospitals."],
+      ["Platform or network", "Running and promoting a platform.", "Zomato and Airbnb keep their apps working and both sides active; Jio runs and upgrades its network."]
+    ],
+    ex: ["Amul's key activity is procurement and processing at huge scale, every day.", "Airbnb's key activity is running a trusted platform: listings, payments, reviews, support."],
+    check: { q: "Zomato keeping its app running and matching orders to delivery partners is which activity category?", o: ["Production", "Problem solving", "Platform or network"], a: 2, why: "Running the platform that links the sides is the platform activity." },
+    mistake: "Listing everything the company does. Pick the few activities that make this model work."
+  },
+  kp: {
+    side: "Left side: infrastructure",
+    def: "Key Partnerships are the network of suppliers and partners that make the business model work.",
+    ask: ["Companies partner to optimise and gain economies of scale, to reduce risk and uncertainty, and to acquire particular resources and activities.", "Ask: who are our key partners and suppliers, and which key activities do partners perform?"],
+    tl: "Four types of partnership",
+    types: [
+      ["Strategic alliance (non-competitors)", "Companies in different businesses help each other.", "Jio and Google, which offered Jio users Google's AI subscription."],
+      ["Coopetition", "A partnership between competitors.", "Samsung supplies displays to Apple, its smartphone rival."],
+      ["Joint venture", "Partners build a new business together.", "Jio and Meta formed a joint venture for enterprise AI."],
+      ["Buyer-supplier relationship", "Assures reliable supply.", "Amul buys milk only from its member cooperatives; Zomato depends on restaurants and delivery partners."]
+    ],
+    ex: ["Amul's three-tier cooperative is itself a partnership: village societies, district unions and the state federation.", "Jio works with Google and Meta on technology and AI."],
+    check: { q: "Two rival airlines sell seats on each other's flights through an alliance. This is...", o: ["A joint venture", "Coopetition", "A buyer-supplier relationship"], a: 1, why: "Competitors cooperating while still competing: coopetition." },
+    mistake: "Listing every supplier. Keep the few partners the model would fail without."
+  },
+  co: {
+    side: "Left side: money out",
+    def: "The Cost Structure describes all the costs incurred to operate a business model.",
+    ask: ["Costs come from creating and delivering value, keeping relationships and earning revenue. They are easy to calculate once resources, activities and partnerships are clear.", "Ask: what are the most important costs inherent in our model, which resource is the most expensive, which activity costs the most?", "Final check: Revenue Streams must be larger than Cost Structure."],
+    tl: "Two classes and four characteristics",
+    types: [
+      ["Cost-driven", "Build the leanest model, with low prices and minimum frills.", "A low-cost airline; Zerodha's flat low brokerage."],
+      ["Value-driven", "Focus on creating value; premium service matters more than cost.", "A luxury hotel."],
+      ["Fixed costs", "The same whatever the volume.", "Salaries, rent, a network."],
+      ["Variable costs", "Rise and fall with volume.", "Ingredients, packaging."],
+      ["Economies of scale", "Average cost per unit falls as output grows.", "A telecom network spread over hundreds of millions of customers."],
+      ["Economies of scope", "Cost advantages when the same resources serve several activities.", "A retailer using one supply chain for many product lines."]
+    ],
+    ex: ["A telecom network such as Jio's is mostly fixed cost. One more customer costs very little, so the model needs very large numbers of customers.", "A low-cost airline strips every frill to keep the cost per seat low."],
+    check: { q: "A network with high fixed costs and a tiny cost per extra customer gains most from...", o: ["Economies of scale", "Economies of scope", "Variable costs"], a: 0, why: "Spreading fixed cost over more customers lowers the cost per customer: economies of scale." },
+    mistake: "Forgetting hidden costs: delivery, returns, support, packaging, rent, staff. Then revenue looks bigger than it is."
+  }
+};
+
+var VIDEOS = {
+  QoAOzMTLP5s: "Business Model Canvas Explained (Strategyzer)",
+  uObiQCVjrSE: "The 2016 Jio reveal (NDTV)"
+};
+
+/* ---------- helpers ---------- */
+function mkCell(k, tag, html, extra) {
+  var el = document.createElement(tag);
+  el.className = "cell c-" + k + (extra || "");
+  if (tag === "button") el.type = "button";
+  el.style.setProperty("--c", BK[k].col);
+  el.style.setProperty("--o", BK[k].n);
+  el.innerHTML = '<span class="nm"><span>' + BK[k].n + " " + esc(BK[k].name) + "</span></span>" + (html || "");
+  el.setAttribute("data-k", k);
+  return el;
+}
+function go(id) {
+  var el = document.getElementById(id); if (!el) return;
+  el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+}
+
+/* ---------- done tracking + sticky mini canvas ---------- */
+var done = {};
+function nDone() { return Object.keys(done).length; }
+function buildMini() {
+  var mm = $("#mm");
+  ORDER.forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "c-" + k; b.id = "mm-" + k; b.style.setProperty("--c", BK[k].col);
+    b.textContent = BK[k].n; b.setAttribute("aria-label", "Go to " + BK[k].name);
+    b.addEventListener("click", function () { go("card-" + k); });
+    mm.appendChild(b);
+  });
+}
+function paintMini() {
+  ORDER.forEach(function (k) { $("#mm-" + k).classList.toggle("done", !!done[k]); });
+  $("#miniSub").textContent = nDone() + " of 9 blocks checked";
+}
+function markDone(k) { if (!done[k]) { done[k] = 1; paintMini(); } }
+var nowKey = "";
+function onScroll() {
+  var secs = $$("[data-name]"), cur = secs[0];
+  secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 130) cur = s; });
+  if (!cur) return;
+  $("#miniName").textContent = cur.getAttribute("data-name");
+  var k = cur.getAttribute("data-key") || "";
+  if (k !== nowKey) {
+    nowKey = k;
+    ORDER.forEach(function (x) { $("#mm-" + x).classList.toggle("now", x === k); });
+  }
+}
+var tick = false;
+window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; onScroll(); }); } }, { passive: true });
+
+/* ---------- hero canvas ---------- */
+(function () {
+  var h = $("#heroCanvas");
+  ORDER.forEach(function (k) {
+    var c = mkCell(k, "button", '<span class="tx">' + esc(BK[k].q) + "</span>", " q");
+    c.addEventListener("click", function () { go("card-" + k); });
+    h.appendChild(c);
+  });
+})();
+
+/* ---------- anatomy widget ---------- */
+(function () {
+  var box = $("#anat"), found = {};
+  ORDER.forEach(function (k) {
+    var c = mkCell(k, "button", '<span class="tx">Tap to see the question</span>', " q");
+    c.addEventListener("click", function () {
+      $$(".cell", box).forEach(function (x) { x.classList.remove("on"); });
+      c.classList.add("on"); c.classList.add("done");
+      c.querySelector(".tx").textContent = BK[k].q;
+      $("#anatDet").innerHTML = "<b>" + esc(BK[k].name) + ".</b> <span class='eg'>" + esc(BK[k].q) + "</span>";
+      if (!found[k]) { found[k] = 1; var n = Object.keys(found).length; $("#anatN").textContent = n + " / 9 found"; $("#anatBar").style.width = (n / 9 * 100) + "%"; if (n === 9) { award("anat", 10, "Found all nine blocks"); boom(80); } }
+    });
+    box.appendChild(c);
+  });
+})();
+
+/* ---------- left / middle / right sorter ---------- */
+(function () {
+  var items = [["kr", "L"], ["cs", "R"], ["co", "L"], ["vp", "M"], ["ch", "R"], ["kp", "L"], ["rs", "R"], ["cr", "R"], ["ka", "L"]];
+  var lab = { L: "Left side", M: "Middle", R: "Right side" }, list = $("#sortList"), ok = 0, tried = 0, first = {};
+  items.forEach(function (it) {
+    var k = it[0], row = document.createElement("div"); row.className = "sortrow";
+    row.innerHTML = "<div><b>" + BK[k].n + ". " + esc(BK[k].name) + "</b></div>";
+    var seg = document.createElement("div"); seg.className = "seg";
+    ["L", "M", "R"].forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = lab[s];
+      b.addEventListener("click", function () {
+        if (row.classList.contains("ok")) return;
+        $$("button", seg).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+        if (!first[k]) { first[k] = 1; tried++; }
+        if (s === it[1]) {
+          row.classList.remove("no"); row.classList.add("ok"); ok++;
+          if (first[k] === 1) award("sort_" + k, 2, "Placed " + BK[k].name);
+          if (ok === 9) { var fb = $("#sortFb"); fb.className = "fb show good"; fb.textContent = "All nine placed. Right side is the market and money in. Left side is infrastructure and money out. The Value Proposition joins them."; award("sort_all", 5, "Canvas map complete"); }
+        } else { row.classList.add("no"); first[k] = 2; setTimeout(function () { row.classList.remove("no"); }, 900); }
+      });
+      seg.appendChild(b);
+    });
+    row.appendChild(seg); list.appendChild(row);
+  });
+})();
+
+/* ---------- block cards ---------- */
+function renderCard(k, parent) {
+  var d = CARDS[k], b = BK[k], el = document.createElement("article");
+  el.className = "bcard"; el.id = "card-" + k; el.setAttribute("data-name", b.n + ". " + b.name); el.setAttribute("data-key", k);
+  el.style.setProperty("--c", b.col);
+  var h = '<div class="bhead"><div class="bbadge">' + b.n + "</div><h3>" + esc(b.name) + '</h3><span class="side">' + esc(d.side) + "</span></div>";
+  h += '<div class="dict"><span class="lab">Write down</span><p>' + esc(d.def) + "</p></div>";
+  h += '<ul class="asks">' + d.ask.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>";
+  h += '<div class="tlab">' + esc(d.tl) + " &middot; tap each one</div>";
+  h += '<div class="tps">' + d.types.map(function (t, i) { return '<button type="button" class="tp" data-i="' + i + '">' + esc(t[0]) + "</button>"; }).join("") + "</div>";
+  h += '<div class="tdet"><b>Tap a type.</b> <span class="eg">Each one comes with a real example.</span></div>';
+  h += '<div class="exs"><div><span class="fl">Indian example</span>' + esc(d.ex[0]) + '</div><div><span class="fl">Global example</span>' + esc(d.ex[1]) + "</div></div>";
+  h += '<div class="check"><div class="q">Quick check: ' + esc(d.check.q) + '</div><div class="opts">' + d.check.o.map(function (o, i) { return '<button type="button" class="opt" data-i="' + i + '">' + esc(o) + "</button>"; }).join("") + '</div><div class="fb"></div></div>';
+  h += '<div class="mistake"><b>Common mistake</b>' + esc(d.mistake) + "</div>";
+  el.innerHTML = h; parent.appendChild(el);
+  var seen = {}, tps = $$(".tp", el), det = $(".tdet", el);
+  tps.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var i = +t.getAttribute("data-i"), ty = d.types[i];
+      tps.forEach(function (x) { x.classList.remove("on"); }); t.classList.add("on", "seen");
+      det.innerHTML = "<b>" + esc(ty[0]) + ".</b> " + esc(ty[1]) + "<span class='eg'>Example: " + esc(ty[2]) + "</span>";
+      seen[i] = 1;
+      if (Object.keys(seen).length === d.types.length) award("types_" + k, 4, "Explored every type of " + b.name);
+    });
+  });
+  var fb = $(".fb", el), opts = $$(".opt", el);
+  opts.forEach(function (o) {
+    o.addEventListener("click", function () {
+      var i = +o.getAttribute("data-i");
+      if (i === d.check.a) {
+        o.classList.add("right"); opts.forEach(function (x) { x.disabled = true; });
+        fb.className = "fb show good"; fb.textContent = d.check.why;
+        award("q_" + k, 8, "Checked " + b.name); markDone(k);
+      } else { o.classList.add("wrong"); o.disabled = true; fb.className = "fb show bad"; fb.textContent = "Not quite. Think again."; }
+    });
+  });
+}
+ORDER.slice(0, 5).forEach(function (k) { renderCard(k, $("#stkR")); });
+ORDER.slice(5).forEach(function (k) { renderCard(k, $("#stkL")); });
+$("#b0").setAttribute("data-name", "The big idea");
+$("#b1").setAttribute("data-name", "The market side");
+$("#b2").setAttribute("data-name", "The infrastructure side");
+$("#b3").setAttribute("data-name", "Jio on one page");
+$("#b4").setAttribute("data-name", "More canvases, and a test");
+$("#b5").setAttribute("data-name", "Your turn: build your canvas");
+buildMini(); paintMini(); onScroll();
+
+/* ---------- learning map nodes ---------- */
+$$(".nd").forEach(function (n) { n.addEventListener("click", function () { go(n.getAttribute("data-go")); }); });
+
+/* ---------- video theatre ---------- */
+function openVideo(id) {
+  $("#vtitle").textContent = VIDEOS[id] || "Video";
+  $("#vlink").href = "https://www.youtube.com/watch?v=" + id;
+  $("#vscreen").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(VIDEOS[id] || "Video") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  $("#vm").classList.add("on");
+  award("vid_" + id, 5, "Watched a clip");
+}
+function closeVideo() { $("#vm").classList.remove("on"); $("#vscreen").innerHTML = ""; }
+$$("[data-vid]").forEach(function (b) { b.addEventListener("click", function () { openVideo(b.getAttribute("data-vid")); }); });
+$("#vclose").addEventListener("click", closeVideo);
+$("#vm").addEventListener("click", function (e) { if (e.target === $("#vm")) closeVideo(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVideo(); });
+
+/* ---------- Jio canvas ---------- */
+var JIO = {
+  cs: "Segmented: mobile consumers (prepaid and postpaid), home broadband households, enterprises.",
+  vp: "Price and accessibility: low-cost data and free voice at launch (September 2016), 4G then 5G for the mass market, bundled digital services.",
+  ch: "The MyJio app (own, digital), Jio stores (own), retail partners (partner).",
+  cr: "Mostly self-service and automated: recharge, plan change and support through the app.",
+  rs: "Subscriptions: prepaid and postpaid plans, home broadband plans. Enterprise services.",
+  kr: "Spectrum, mobile and fibre network, engineers, the financial strength of Reliance Industries, brand and customer data.",
+  ka: "Building and running a national network; designing plans and pricing; developing apps and devices.",
+  kp: "Google and Meta (technology and investment ties), including a joint venture with Meta for enterprise AI.",
+  co: "Mostly fixed: network and spectrum. Very low cost per extra customer, so scale gives economies of scale."
+};
+(function () {
+  var box = $("#jio"), n = 0, got = {};
+  function reveal(k, c, fromClick) {
+    if (got[k]) return; got[k] = 1; n++;
+    c.classList.remove("blur", "q"); c.classList.add("done");
+    $("#jioN").textContent = n + " / 9 revealed"; $("#jioBar").style.width = (n / 9 * 100) + "%";
+    if (fromClick) award("jio_" + k, 2, "Read " + BK[k].name);
+    if (n === 9) award("jio_all", 10, "Jio canvas complete");
+  }
+  var cells = {};
+  ORDER.forEach(function (k) {
+    var c = mkCell(k, "button", '<span class="tx">' + esc(JIO[k]) + "</span>", " blur q");
+    c.addEventListener("click", function () { reveal(k, c, true); });
+    box.appendChild(c); cells[k] = c;
+  });
+  $("#jioAll").addEventListener("click", function () { ORDER.forEach(function (k) { reveal(k, cells[k], false); }); });
+  $("#jioR1").addEventListener("click", function () { $("#jioA1").style.display = "inline"; this.style.display = "none"; });
+  $("#jioR2").addEventListener("click", function () { $("#jioA2").style.display = "inline"; this.style.display = "none"; });
+})();
+
+/* ---------- gallery ---------- */
+var GAL = [
+  { n: "Airbnb", spot: "rs", why: "A brokerage-type fee from both sides of the platform.", src: "Airbnb help: service fees. Split fee: most hosts pay 3% and guests 14.1% to 16.5% of the booking subtotal. Single fee: most hosts pay 15.5%.",
+    c: { cs: "Guests and hosts: a multi-sided platform.", vp: "Unusual and local stays for guests; extra income for hosts.", ch: "Own website and app. Search, booking and reviews all happen on the platform.", cr: "Community and reviews, plus self-service with support.", rs: "Service fees charged to guests and hosts on each booking.", kr: "The platform, the brand, listings and review data that builds trust.", ka: "Running the platform; trust and safety; attracting both sides.", kp: "Hosts as suppliers; payment partners.", co: "Technology, marketing, support and trust costs. Airbnb does not own the properties." } },
+  { n: "Netflix", spot: "kr", why: "A content library and viewing data that competitors cannot copy quickly.", src: "Netflix announced its ad-supported plan in 2022 (Netflix newsroom: Basic with Ads).",
+    c: { cs: "Households: a mass market.", vp: "Watch what you want, when you want, plus original series.", ch: "Own app on TVs, phones and the web.", cr: "Automated: recommendations learn what you watch.", rs: "Subscription fees. An ad-supported plan was added in November 2022.", kr: "Content library, brand, viewing data and the recommendation system.", ka: "Producing and licensing content; improving recommendations; streaming technology.", kp: "Studios and creators; device makers.", co: "Content is the largest cost, followed by technology and streaming delivery." } },
+  { n: "Zomato", spot: "cs", why: "Four linked groups: diners, restaurants, delivery partners and advertisers.", src: "Inc42, Zomato's monetisation stack: commission, platform fee (introduced August 2023 at Rs 2), advertising, Zomato Gold.",
+    c: { cs: "Diners, restaurants, delivery partners and advertisers.", vp: "Choice and fast delivery for diners; orders and reach for restaurants; earning for delivery partners.", ch: "Own app and website.", cr: "Self-service app, ratings and reviews, Zomato Gold membership.", rs: "Commission from restaurants, a per-order platform fee, advertising, Gold subscription.", kr: "App and logistics technology, brand, restaurant network, order data.", ka: "Running the platform; matching orders to delivery partners; signing restaurants.", kp: "Restaurants, delivery partners, payment partners.", co: "Delivery, technology, marketing and support." } },
+  { n: "Zerodha", spot: "co", why: "A cost-driven model: low price is possible because the business is lean.", src: "Zerodha charges page: Rs 0 on equity delivery; 0.03% or Rs 20 per order on intraday and futures; flat Rs 20 on options; AMC after the first year.",
+    c: { cs: "Retail investors and traders.", vp: "Low price: zero brokerage on equity delivery, flat Rs 20 on options, a simple app, free account opening for individuals.", ch: "Own trading app and website.", cr: "Self-service, Varsity education, TradingQ&A community.", rs: "Brokerage per executed order; annual maintenance charge after the first year.", kr: "Trading technology, brand and trust, customer base.", ka: "Building and running the platform; investor education; compliance.", kp: "Stock exchanges and depositories.", co: "Lean: technology and people, no big sales force." } },
+  { n: "Amul", spot: "kp", why: "Farmer cooperatives in a three-tier structure are both partners and owners.", src: "Amul document: Relevance of Amul in India (2015). Three tiers: village societies, district unions, state federation. Amul states farmers receive 80% to 85% of the market price of milk.",
+    c: { cs: "Households as buyers; dairy farmers as owners and suppliers.", vp: "Affordable dairy products for buyers; a fair, daily-paid price for farmers.", ch: "Distributors, retailers and Amul parlours.", cr: "Brand trust built over decades through mass advertising.", rs: "Sale of milk and milk products; surplus shared with producers as bonus.", kr: "Collection centres, cold chain and plants; the brand; farmer members.", ka: "Procuring, processing and packaging milk; marketing under one brand.", kp: "Village societies, district unions and the state federation.", co: "Milk procurement is the largest cost, then processing and distribution." } },
+  { n: "Paytm", spot: "rs", why: "Free for small merchants, paid by growing merchants and by lending partners.", src: "Paytm investor blog: our business model explained (FY2022 post). Revenue types: device subscriptions, MDR, loan distribution.",
+    c: { cs: "Consumers; merchants from small shops to large online businesses; lending partners.", vp: "Easy payments; a free QR code for small merchants; tools and devices for growing merchants.", ch: "The Paytm app; QR codes and payment devices at shops.", cr: "Self-service app; device and merchant support.", rs: "Soundbox subscriptions, payment processing fees (MDR) from larger merchants, loan distribution for financial partners.", kr: "Payments technology, merchant network, brand, payment devices.", ka: "Running the payments platform; signing merchants; distributing financial products.", kp: "Banks and financial institutions; lending partners.", co: "Technology, payment processing, devices, sales and support." } }
+];
+(function () {
+  var tabs = $("#galTabs"), box = $("#gal"), viewed = {}, cells = {};
+  ORDER.forEach(function (k) { var c = mkCell(k, "div", '<span class="tx"></span>'); box.appendChild(c); cells[k] = c; });
+  function show(i) {
+    var g = GAL[i];
+    $$(".tab", tabs).forEach(function (t, j) { t.classList.toggle("on", j === i); });
+    ORDER.forEach(function (k) { cells[k].querySelector(".tx").textContent = g.c[k]; cells[k].classList.toggle("on", k === g.spot); cells[k].style.outline = k === g.spot ? "4px solid var(--maroon)" : "none"; });
+    $("#galSpot").innerHTML = "<b>Block to point at: " + esc(BK[g.spot].name) + ".</b> " + esc(g.why);
+    $("#galSrc").textContent = "Class reading. Checked against: " + g.src;
+    if (!viewed[i]) { viewed[i] = 1; var n = Object.keys(viewed).length; $("#galN").textContent = n + " / 6 viewed"; $("#galBar").style.width = (n / 6 * 100) + "%"; award("gal_" + i, 3, "Read the " + g.n + " canvas"); if (n === 6) award("gal_all", 10, "Compared all six"); }
+  }
+  GAL.forEach(function (g, i) {
+    var t = document.createElement("button"); t.type = "button"; t.className = "tab"; t.textContent = g.n;
+    t.addEventListener("click", function () { show(i); }); tabs.appendChild(t);
+  });
+  show(0); viewed = {}; awarded["gal_0"] = 0; delete awarded["gal_0"];
+  $("#galN").textContent = "0 / 6 viewed"; $("#galBar").style.width = "0%";
+  $$(".tab", tabs)[0].classList.add("on");
+})();
+
+/* ---------- spot the weak block ---------- */
+var SCEN = [
+  { t: "Campus Cold Coffee", a: "cs", why: "\"Everyone who drinks coffee\" is not a segment. A better one: hostel students and staff within a 5 minute walk of the main gate.",
+    c: { cs: "Everyone who drinks coffee.", vp: "Cold coffee in 3 minutes, between lectures, under Rs 80.", ch: "A cart at the main gate and a pre-order link.", cr: "Loyalty card: tenth coffee free.", rs: "Sale of each cup.", kr: "Cart, cold brew machine, one trained barista.", ka: "Brewing, serving, buying beans.", kp: "Local bean supplier; a contract with the campus canteen.", co: "Beans, milk, cups, barista salary, cart rent." } },
+  { t: "StudyBuddy tutoring app", a: "rs", why: "Everyone gets it free and nobody pays, yet there are costs. Decide who pays: students (subscription), tutors (commission) or advertisers.",
+    c: { cs: "College students preparing for exams.", vp: "Instant doubt solving by senior students.", ch: "Instagram and college WhatsApp groups.", cr: "Self-service app with ratings.", rs: "Free for students. Free for tutors. No ads. No fees.", kr: "The app platform and a pool of tutors.", ka: "Building the app; finding tutors.", kp: "College clubs.", co: "App development, servers, marketing." } },
+  { t: "Stitch & Go cloth supply", a: "ch", why: "The segment uses keypad phones, so an app and Instagram ads cannot reach them. Try a phone call, a local agent or a retailer.",
+    c: { cs: "Small-town tailors who use basic keypad phones.", vp: "Cheaper cloth from the city, delivered in two days.", ch: "Android app and Instagram ads.", cr: "A weekly phone call from a local agent.", rs: "Margin on each cloth order.", kr: "Supplier network, delivery vans.", ka: "Buying cloth in bulk; delivery.", kp: "Textile wholesalers, a courier partner.", co: "Cloth purchase, vans, fuel, agent commission." } },
+  { t: "FeatureMax planner app", a: "vp", why: "A list of features is not value. State the problem solved, such as \"never miss a deadline, with one daily plan\".",
+    c: { cs: "Working professionals in metro cities who miss deadlines.", vp: "A planner app with 40 features, AI, dark mode, widgets and themes.", ch: "App store.", cr: "Automated reminders.", rs: "Monthly subscription.", kr: "App code and a design team.", ka: "Development and updates.", kp: "A cloud provider.", co: "Salaries, cloud, marketing." } },
+  { t: "TiffinBox cloud kitchen", a: "co", why: "Only ingredients are counted. Rent, cooks, gas, packaging and delivery are missing, so revenue only looks larger than cost.",
+    c: { cs: "Office workers in one business park.", vp: "Home-style lunch delivered by 12:30.", ch: "Own app and phone orders.", cr: "Weekly plan with a menu choice.", rs: "Weekly meal plans at Rs 600.", kr: "A kitchen and six cooks.", ka: "Cooking, packing, delivery.", kp: "A vegetable wholesaler.", co: "Only ingredient cost." } }
+];
+(function () {
+  var i = 0, box = $("#scen"), fb = $("#scenFb"), nx = $("#scenNext"), solved = false;
+  function draw() {
+    var s = SCEN[i]; solved = false; fb.className = "fb"; nx.style.display = "none";
+    box.innerHTML = "<h4>Canvas " + (i + 1) + " of " + SCEN.length + ": " + esc(s.t) + "</h4>";
+    var g = document.createElement("div"); g.className = "bmc"; g.style.marginTop = "12px";
+    ORDER.forEach(function (k) {
+      var c = mkCell(k, "button", '<span class="tx">' + esc(s.c[k]) + "</span>");
+      c.addEventListener("click", function () {
+        if (solved) return;
+        if (k === s.a) {
+          solved = true; c.classList.add("done"); c.style.outline = "4px solid var(--good)";
+          fb.className = "fb show good"; fb.textContent = "Yes, " + BK[k].name + ". " + s.why;
+          award("sc_" + i, 6, "Spotted the weak block");
+          if (i < SCEN.length - 1) nx.style.display = ""; else { fb.textContent += " That is all five canvases."; award("sc_all", 10, "Five for five"); boom(100); }
+        } else { c.style.outline = "4px solid var(--bad)"; fb.className = "fb show bad"; fb.textContent = BK[k].name + " is fine here. Look again."; }
+      });
+      g.appendChild(c);
+    });
+    box.appendChild(g);
+  }
+  nx.addEventListener("click", function () { i++; draw(); });
+  draw();
+})();
+
+/* ---------- match it ---------- */
+(function () {
+  var items = [
+    ["Amul's village milk collection centres and cold chain network", "kr"],
+    ["Netflix charges a monthly fee for access", "rs"],
+    ["The MyJio app and Jio stores", "ch"],
+    ["Zerodha's Varsity lessons and TradingQ&A forum", "cr"],
+    ["Jio and Meta's joint venture for enterprise AI", "kp"],
+    ["A telecom network is mostly fixed cost", "co"],
+    ["Airbnb serves both hosts and guests", "cs"],
+    ["Zerodha: zero brokerage on equity delivery", "vp"],
+    ["Running and upgrading a national network every day", "ka"]
+  ];
+  var box = $("#match"), ok = 0, first = {};
+  items.forEach(function (it, idx) {
+    var row = document.createElement("div"); row.className = "sortrow"; row.style.marginTop = "10px";
+    row.innerHTML = "<div>" + esc(it[0]) + "</div>";
+    var sel = document.createElement("select"); sel.setAttribute("aria-label", "Block for: " + it[0]); sel.style.maxWidth = "260px";
+    sel.innerHTML = '<option value="">Choose a block</option>' + ORDER.map(function (k) { return '<option value="' + k + '">' + BK[k].n + ". " + esc(BK[k].name) + "</option>"; }).join("");
+    sel.addEventListener("change", function () {
+      if (!sel.value || row.classList.contains("ok")) return;
+      if (sel.value === it[1]) {
+        row.classList.remove("no"); row.classList.add("ok"); sel.disabled = true; ok++;
+        if (!first[idx]) award("m_" + idx, 4, "Matched correctly");
+        if (ok === 9) { award("m_all", 10, "Nine for nine"); boom(100); }
+      } else { first[idx] = 1; row.classList.add("no"); setTimeout(function () { row.classList.remove("no"); sel.value = ""; }, 900); }
+    });
+    row.appendChild(sel); box.appendChild(row);
+  });
+})();
+
+/* ---------- seven mistakes ---------- */
+(function () {
+  var M = [
+    ["Segment is \"everyone\"", "Name a group you can find, such as \"first-year hostel students in Bengaluru\"."],
+    ["Value proposition lists features", "State the problem solved and the benefit gained."],
+    ["A segment with no channel", "If you cannot say how they find and buy it, the segment is not real yet."],
+    ["\"Advertising\" with no payer", "Advertisers pay, not users. You also need a user group big enough to sell to."],
+    ["Revenue does not cover cost", "Check the price against the Cost Structure, including hidden costs."],
+    ["Blocks that do not link", "Every segment needs its own value proposition, channel, relationship and revenue stream."],
+    ["One canvas for the whole company", "Draw one canvas per business model."]
+  ];
+  var box = $("#mist"), seen = {}, cols = ["#FFE27A", "#FFB8CA", "#B9EFD1", "#B7DBFF", "#FFC690", "#DCCBFF", "#C9F0A8"];
+  M.forEach(function (m, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "mcard"; b.style.setProperty("--c", cols[i]);
+    b.style.transform = "rotate(" + ((i % 2 ? 1 : -1) * (1 + i % 3 * .6)) + "deg)";
+    b.innerHTML = (i + 1) + ". " + esc(m[0]) + "<small style='display:none'>" + esc(m[1]) + "</small>";
+    b.addEventListener("click", function () {
+      var s = b.querySelector("small"); s.style.display = "block";
+      if (!seen[i]) { seen[i] = 1; award("mist_" + i, 1, "Read a mistake"); if (Object.keys(seen).length === 7) award("mist_all", 5, "All seven read"); }
+    });
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- builder ---------- */
+var SEGC = ["#F4A261", "#6EC1E4", "#8FD694"];
+var NB = { segs: [], notes: {} };
+ORDER.forEach(function (k) { NB.notes[k] = []; });
+var TAGGED = { vp: 1, ch: 1, cr: 1, rs: 1 };
+function segById(id) { for (var i = 0; i < NB.segs.length; i++) if (NB.segs[i].id === id) return NB.segs[i]; return null; }
+var bCells = {};
+var sid = 0, nid = 0;
+function renderBuilder() {
+  ORDER.forEach(function (k) {
+    var c = bCells[k]; var list = c.querySelector(".nlist"); list.innerHTML = "";
+    if (k === "cs") {
+      NB.segs.forEach(function (s) {
+        var n = document.createElement("div"); n.className = "nn"; n.style.setProperty("--sc", s.color);
+        n.innerHTML = "<span>" + esc(s.name) + '</span><button type="button" aria-label="Remove segment">&times;</button>';
+        n.querySelector("button").addEventListener("click", function () {
+          NB.segs = NB.segs.filter(function (x) { return x.id !== s.id; });
+          Object.keys(TAGGED).forEach(function (t) { NB.notes[t].forEach(function (nt) { if (nt.seg === s.id) nt.seg = ""; }); });
+          renderBuilder();
+        });
+        list.appendChild(n);
+      });
+    } else {
+      NB.notes[k].forEach(function (nt) {
+        var n = document.createElement("div"); n.className = "nn";
+        var sg = nt.seg ? segById(nt.seg) : null; n.style.setProperty("--sc", sg ? sg.color : "#999");
+        n.innerHTML = "<span>" + (sg ? "<b>" + esc(sg.name) + ":</b> " : "") + esc(nt.t) + '</span><button type="button" aria-label="Remove note">&times;</button>';
+        n.querySelector("button").addEventListener("click", function () { NB.notes[k] = NB.notes[k].filter(function (x) { return x.id !== nt.id; }); renderBuilder(); });
+        list.appendChild(n);
+      });
+      var sel = c.querySelector("select");
+      if (sel) { var cur = sel.value; sel.innerHTML = '<option value="">All segments</option>' + NB.segs.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + "</option>"; }).join(""); sel.value = cur; if (sel.value !== cur) sel.value = ""; }
+    }
+  });
+}
+(function () {
+  var box = $("#bld");
+  ORDER.forEach(function (k) {
+    var c = mkCell(k, "div", '<div class="nlist"></div>');
+    var f = document.createElement("div"); f.className = "addrow";
+    var sel = "";
+    if (TAGGED[k]) sel = '<select aria-label="Segment for this note"><option value="">All segments</option></select>';
+    f.innerHTML = sel + '<input type="text" maxlength="90" placeholder="' + (k === "cs" ? "Name a segment (up to 3)" : "Add a note") + '" aria-label="' + esc(BK[k].name) + ' note"><button type="button">Add</button>';
+    var inp = f.querySelector("input"), btn = f.querySelector("button");
+    function add() {
+      var v = inp.value.trim(); if (!v) return;
+      if (k === "cs") {
+        if (NB.segs.length >= 3) { toast("Three segments is plenty for one canvas."); return; }
+        NB.segs.push({ id: "s" + (++sid), name: v, color: SEGC[NB.segs.length % 3] });
+      } else {
+        var s = f.querySelector("select");
+        NB.notes[k].push({ id: "n" + (++nid), t: v, seg: s ? s.value : "" });
+      }
+      inp.value = "";
+      award("first_note", 5, "First note on the canvas");
+      var has = k === "cs" ? NB.segs.length : NB.notes[k].length;
+      if (has) award("fill_" + k, 3, "Filled " + BK[k].name);
+      renderBuilder();
+    }
+    btn.addEventListener("click", add);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    c.appendChild(f); box.appendChild(c); bCells[k] = c;
+  });
+  renderBuilder();
+})();
+function margin() {
+  var p = parseFloat($("#uPrice").value), c = parseFloat($("#uCost").value);
+  if (isNaN(p) || isNaN(c)) return null; return p - c;
+}
+function showMargin() {
+  var m = margin(), el = $("#uMargin");
+  if (m === null) { el.innerHTML = "&nbsp;"; return; }
+  el.textContent = (m >= 0 ? "Rs " : "-Rs ") + Math.abs(Math.round(m * 100) / 100);
+  el.style.color = m > 0 ? "var(--good)" : "var(--bad)";
+}
+$("#uPrice").addEventListener("input", showMargin); $("#uCost").addEventListener("input", showMargin);
+function coherence() {
+  var out = [], allok = true;
+  function row(ok, text) { out.push([ok, text]); if (!ok) allok = false; }
+  var empty = ORDER.filter(function (k) { return k === "cs" ? NB.segs.length === 0 : NB.notes[k].length === 0; }).map(function (k) { return BK[k].name; });
+  row(empty.length === 0, empty.length ? "Empty blocks: " + empty.join(", ") + "." : "All nine blocks have at least one note.");
+  NB.segs.forEach(function (s) {
+    ["vp", "ch", "cr", "rs"].forEach(function (k) {
+      var has = NB.notes[k].some(function (n) { return n.seg === s.id || n.seg === ""; });
+      row(has, has ? s.name + " has a note in " + BK[k].name + "." : s.name + " has no note in " + BK[k].name + ".");
+    });
+  });
+  var m = margin();
+  row(m !== null && m > 0, m === null ? "Enter a price and a cost per customer to check that revenue covers cost." : (m > 0 ? "Price is larger than cost per customer." : "Cost per customer is not covered by the price."));
+  var h = '<div class="cohrow">' + out.map(function (r) { return '<span class="t ' + (r[0] ? "ok" : "no") + '">' + (r[0] ? "OK" : "FIX") + "</span><span>" + esc(r[1]) + "</span>"; }).join("") + "</div>";
+  var el = $("#coh"); el.innerHTML = h;
+  if (allok) { var d = document.createElement("div"); d.className = "fb show good"; d.textContent = "Coherent. Now trade canvases with another team and test it."; el.appendChild(d); award("coh", 30, "Canvas passes the coherence check"); boom(120); }
+}
+$("#cohBtn").addEventListener("click", coherence);
+function canvasText() {
+  var L = ["BUSINESS MODEL CANVAS"];
+  ORDER.forEach(function (k) {
+    L.push("", BK[k].n + ". " + BK[k].name.toUpperCase());
+    if (k === "cs") NB.segs.forEach(function (s) { L.push("- " + s.name); });
+    else NB.notes[k].forEach(function (n) { var s = n.seg ? segById(n.seg) : null; L.push("- " + (s ? "[" + s.name + "] " : "") + n.t); });
+  });
+  var m = margin(); if (m !== null) L.push("", "Price per customer per month: Rs " + $("#uPrice").value + " | Cost to serve: Rs " + $("#uCost").value + " | Margin: Rs " + m);
+  return L.join("\n");
+}
+function copyText(txt, okMsg) {
+  function fallback() { var t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("Select the text and copy it manually."); } t.remove(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }, fallback); else fallback();
+}
+$("#copyBtn").addEventListener("click", function () { copyText(canvasText(), "Canvas copied"); award("copy", 10, "Copied the team canvas"); });
+if (SUBMIT_URL) { var sb = $("#subBtn"); sb.href = SUBMIT_URL; sb.style.display = ""; }
+
+/* ---------- practice idea + timer ---------- */
+(function () {
+  var ideas = ["Campus laundry pickup and delivery", "Millet snacks for office workers", "A cricket coaching academy for school kids", "A thrift fashion store run by students", "Tiffin subscription for hostel students", "Electric bike rental near metro stations"];
+  $("#spin").addEventListener("click", function () {
+    var n = 0, t = setInterval(function () { $("#idea").textContent = pick(ideas); if (++n > 10) clearInterval(t); }, 80);
+  });
+  var left = 1500, run = null, C = 169.6;
+  function paint() {
+    var m = Math.floor(left / 60), s = left % 60;
+    $("#ringT").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    $("#ringP").style.strokeDashoffset = String(C * (1 - left / 1500));
+  }
+  $("#tStart").addEventListener("click", function () {
+    if (run) { clearInterval(run); run = null; this.textContent = "Resume"; return; }
+    this.textContent = "Pause"; award("timer", 5, "Timer started");
+    var self = this;
+    run = setInterval(function () { left--; paint(); if (left <= 0) { clearInterval(run); run = null; self.textContent = "Start 25 minutes"; left = 1500; toast("Time is up. Spokespersons, stand up."); boom(60); } }, 1000);
+  });
+  $("#tReset").addEventListener("click", function () { clearInterval(run); run = null; left = 1500; $("#tStart").textContent = "Start 25 minutes"; paint(); });
+  paint();
+})();
+
+/* ---------- peer rubric ---------- */
+(function () {
+  var C = [["Segment clarity", "A specific group you could find in real life."], ["Value fit", "The offer solves a real problem for that segment."], ["Revenue logic", "Someone clearly pays, in a way that makes sense."], ["Feasibility", "Resources, activities, partners and costs are realistic."], ["Coherence", "The blocks agree with each other."]];
+  var sc = [-1, -1, -1, -1, -1], box = $("#rub");
+  function tot() { var t = 0, all = true; sc.forEach(function (x) { if (x < 0) all = false; else t += x; }); $("#rubTot").textContent = t + " / 10"; if (all) { var f = $("#rubFb"); f.className = "fb show good"; f.textContent = "All five scored. Add one clear thing, one gap and one question, then copy and share it with the team."; award("rub", 15, "Peer review scored"); } return t; }
+  C.forEach(function (c, i) {
+    var r = document.createElement("div"); r.className = "rrow";
+    r.innerHTML = "<div><b>" + esc(c[0]) + "</b><small>" + esc(c[1]) + "</small></div>";
+    var seg = document.createElement("div"); seg.className = "seg";
+    [0, 1, 2].forEach(function (v) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = v;
+      b.addEventListener("click", function () { $$("button", seg).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); sc[i] = v; tot(); });
+      seg.appendChild(b);
+    });
+    r.appendChild(seg); box.appendChild(r);
+  });
+  $("#rubCopy").addEventListener("click", function () {
+    var t = 0; sc.forEach(function (x) { t += Math.max(0, x); });
+    var L = ["PEER REVIEW"]; C.forEach(function (c, i) { L.push(c[0] + ": " + (sc[i] < 0 ? "not scored" : sc[i] + " / 2")); });
+    L.push("Total: " + t + " / 10", "Clear: " + $("#rv1").value, "Gap: " + $("#rv2").value, "Question: " + $("#rv3").value);
+    copyText(L.join("\n"), "Review copied");
+  });
+})();
+
+/* ---------- iOS touch-scroll fix for Google Sites embeds ---------- */
+(function () {
+  var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!iOS || window.self === window.top) return;
+  var y0 = null;
+  document.addEventListener("touchstart", function (e) { if (e.target.closest("input,textarea,select,.vm")) { y0 = null; return; } y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchmove", function (e) { if (y0 == null) return; var y = e.touches[0].clientY; window.scrollBy(0, y0 - y); y0 = y; }, { passive: true });
+})();
+
+/* XP gate: nothing above banks points until the page has finished booting */
+setTimeout(function () { booted = true; }, 600);
+window.__bmc = { award: award, xp: function () { return xp; }, rank: function () { return RANKS[rankOf(xp)][1]; }, NB: NB };
+
+</script>
+</body>
+</html>
