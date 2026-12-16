@@ -8,12 +8,12 @@ window.HUB = {
   modules: [
     {
       title: "Blue Ocean Voyage",
-      file: "",
+      file: "blue-ocean-voyage.html",
       topic: "Blue Ocean Strategy",
       does: "Sail from a crowded red bay to open blue water. Sort ERRC moves, draw a strategy canvas and visit seven case islands from Yellow Tail to Jio.",
       time: "2 sessions",
       tags: ["Zooming map", "Videos", "Quiz"],
-      added: ""
+      added: "2026-12-16"
     },
     {
       title: "Business Model Canvas",
