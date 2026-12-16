@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrepreneurship | Learn with Dinesh Sir</title>
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--mustard:#E8B53D;--maroon:#6A1B1A;--cream:#FFFBF0;--ink:#2B1A12;--muted:#6E5A4E;--line:#EADFC8;--card:#FFFFFF}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:hidden;overflow-wrap:break-word;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  img,svg,iframe,video{max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+  header.hero{background:var(--maroon);color:var(--cream);padding:clamp(22px,4vw,40px) 0 clamp(20px,3.5vw,34px);position:relative;overflow:hidden}
+  header.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--mustard);opacity:.14}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Space Mono",monospace;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+  .logo{width:40px;height:40px;border-radius:10px;background:var(--mustard);color:var(--maroon);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;flex:none}
+  h1{font-family:Georgia,serif;font-weight:700;font-size:clamp(1.7rem,4.2vw,2.6rem);margin:14px 0 6px;line-height:1.15}
+  .tagline{margin:0;max-width:640px;opacity:.92;font-size:clamp(.95rem,1.8vw,1.06rem)}
+  .count{display:inline-block;margin-top:14px;font-family:"Space Mono",monospace;font-size:.8rem;background:rgba(232,181,61,.18);border:1px solid rgba(232,181,61,.5);color:var(--mustard);padding:4px 10px;border-radius:999px}
+  main{padding:clamp(18px,3vw,30px) 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,18px)}
+  @media (max-width:680px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 var(--line);transition:transform .18s ease,box-shadow .18s ease;position:relative;opacity:0;transform:translateY(8px);animation:rise .45s ease forwards}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(106,27,26,.12)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}}
+  .top{display:flex;align-items:center;gap:10px}
+  .num{font-family:"Space Mono",monospace;font-weight:700;font-size:.85rem;color:var(--maroon);background:#FBEFD2;border-radius:8px;padding:3px 8px}
+  .badge{font-family:"Space Mono",monospace;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--mustard);color:var(--maroon)}
+  .badge.soon{background:#EEE6D8;color:var(--muted)}
+  h2{font-family:Georgia,serif;font-size:1.3rem;margin:0;color:var(--maroon);line-height:1.2}
+  .topic{margin:-4px 0 0;color:var(--muted);font-size:.9rem;font-weight:500}
+  .does{margin:0;font-size:.95rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);background:var(--cream)}
+  .tag.time{border-color:var(--mustard);color:var(--maroon);font-weight:600}
+  .open{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--maroon);color:var(--cream);text-decoration:none;font-weight:600;transition:background .15s ease}
+  .open:hover,.open:focus-visible{background:#561514;outline:none}
+  .open:focus-visible{box-shadow:0 0 0 3px var(--mustard)}
+  .open.off{background:#EEE6D8;color:var(--muted);pointer-events:none}
+  .note{margin:18px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
+  footer{text-align:center;padding:18px 0 24px;font-family:Georgia,serif;color:var(--maroon)}
+  footer small{display:block;font-family:"Space Mono",monospace;font-size:.72rem;color:var(--muted);margin-top:4px}
+  .err{background:#FFF;border:1px dashed var(--maroon);border-radius:12px;padding:16px;color:var(--maroon)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">द</span>Learn with Dinesh Sir</div>
+    <h1 id="course">Entrepreneurship</h1>
+    <p class="tagline" id="tagline"></p>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="note">Each module opens full screen in a new tab, so it works on phones and laptops alike.</p>
+</main>
+<footer>With love, Dinesh Sir<small>Be inspired and keep inspiring.</small></footer>
+<script src="modules.js"></script>
+<script>
+(function(){
+  var grid=document.getElementById('grid');
+  var hub=window.HUB;
+  if(!hub||!hub.modules){grid.innerHTML='<div class="err">The module list did not load. Please refresh the page.</div>';return;}
+  document.getElementById('course').textContent=hub.course;
+  document.getElementById('tagline').textContent=hub.tagline||'';
+  document.title=hub.course+' | Learn with Dinesh Sir';
+  var live=hub.modules.filter(function(m){return m.file;}).length;
+  document.getElementById('count').textContent=live+(live===1?' module':' modules')+' ready';
+  var now=new Date();
+  function isNew(d){if(!d)return false;var t=new Date(d+'T00:00:00');return (now-t)/864e5<=14;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var total=hub.modules.length;
+  hub.modules.forEach(function(m,i){
+    var n=total-i;
+    var card=document.createElement('article');
+    card.className='card';
+    card.style.animationDelay=(i*70)+'ms';
+    var badge=!m.file?'<span class="badge soon">Coming soon</span>':(isNew(m.added)?'<span class="badge">New</span>':'');
+    var tags='<span class="tag time">'+esc(m.time)+'</span>'+(m.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
+    var btn=m.file?'<a class="open" href="'+encodeURI(m.file)+'" rel="noopener">Open module &#8599;</a>':'<span class="open off">Coming soon</span>';
+    card.innerHTML='<div class="top"><span class="num">'+(n<10?'0':'')+n+'</span>'+badge+'</div>'+
+      '<h2>'+esc(m.title)+'</h2><p class="topic">'+esc(m.topic)+'</p><p class="does">'+esc(m.does)+'</p>'+
+      '<div class="meta">'+tags+'</div>'+btn;
+    grid.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
