@@ -213,6 +213,12 @@ svg.chart text{font-family:var(--body)}
 #notes h5{margin:0 0 6px;font:700 13px var(--mono);letter-spacing:.1em;color:var(--saffron)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);z-index:50;background:var(--maroon);color:var(--cream);padding:12px 26px;border-radius:40px;font:700 20px var(--body);opacity:0;pointer-events:none;transition:all .35s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* keep Back, Next and the tool buttons visible on laptop widths and inside Google Sites */
+#prev,#next{flex:0 0 auto}
+#dots{min-width:0;flex:0 1 auto;overflow:hidden;padding:5px 4px}
+#nav{justify-content:safe center}
+@media (max-width:1440px){#tools .nbtn{padding:6px 11px}#tools .lbl{display:none}#tools .ic{display:inline}}
+@media (max-width:1100px){#dots{display:none}}
 @media (max-width:820px){#cover{width:calc(100vw - 40px)}#dots{display:none}.nbtn .lbl{display:none}.nbtn .ic{display:inline}#hud .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){.bob,.fin,.beam,.ripple,#ship .rock{animation:none}}
 </style>
@@ -226,10 +232,10 @@ svg.chart text{font-family:var(--body)}
     <button class="nbtn" id="next" aria-label="Next stop"><span class="lbl">Next ▶</span><span class="ic">▶</span></button>
   </div>
   <div id="tools">
-    <button class="nbtn alt" id="ov" aria-label="Whole chart"><span class="ic">🧭</span><span class="lbl">🧭 Chart</span></button>
-    <button class="nbtn alt" id="tz" aria-label="Bigger text"><span class="ic">A+</span><span class="lbl">A+ Zoom</span></button>
-    <button class="nbtn alt" id="nt" aria-label="Teacher notes"><span class="ic">📝</span><span class="lbl">📝 Notes</span></button>
-    <button class="nbtn alt" id="fs" aria-label="Full screen"><span class="ic">⛶</span><span class="lbl">⛶ Full screen</span></button>
+    <button class="nbtn alt" id="ov" aria-label="Whole chart" title="Whole chart"><span class="ic">🧭</span><span class="lbl">🧭 Chart</span></button>
+    <button class="nbtn alt" id="tz" aria-label="Bigger text" title="Bigger text"><span class="ic">A+</span><span class="lbl">A+ Zoom</span></button>
+    <button class="nbtn alt" id="nt" aria-label="Teacher notes" title="Teacher notes"><span class="ic">📝</span><span class="lbl">📝 Notes</span></button>
+    <button class="nbtn alt" id="fs" aria-label="Full screen" title="Full screen"><span class="ic">⛶</span><span class="lbl">⛶ Full screen</span></button>
   </div>
 </div>
 
